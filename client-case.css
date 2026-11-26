@@ -52,10 +52,9 @@
 
 .client-case:has(+ .client-case--single){margin-bottom:24px}
 .client-case--single{padding-block:38px}
-.client-case--single .client-case-lead{margin-bottom:18px}
-.client-case-status{color:#b9c9c4;font-size:14px;line-height:1.5}
-.client-case--single .cc-site-links{margin-top:18px}
-.client-case--single .cc-site-links a{color:#8de8d6;border-color:#8de8d680}
+.client-case--single .client-case-lead{margin-bottom:24px}
+.client-case--single .client-case-stats{margin-bottom:24px}
+.client-case--single .client-case-stats dt{font-size:clamp(20px,2.1vw,30px)}
 .client-case-preview{display:block;min-width:0;overflow:hidden;border:1px solid #ffffff27;border-radius:14px}
 .client-case-preview img{display:block;width:100%;height:auto}
 @media(max-width:1100px){
