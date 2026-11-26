@@ -41,7 +41,7 @@
 .client-case:hover .cc-browser--front{transform:translate(-6px,4px)}
 .client-case:hover .cc-phone{transform:translateY(-10px)}
 .concepts-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:0 0 30px;padding-top:6px;border-top:1px solid #dfe5e0}
-.concepts-head h3{margin:22px 0 0;font-size:clamp(22px,2vw,28px);letter-spacing:-.025em}
+.concepts-head h2{margin:22px 0 0;font-size:clamp(22px,2vw,28px);letter-spacing:-.025em}
 .concepts-head p{margin:0;max-width:380px;font-size:14px;line-height:1.5;color:#66716c}
 @media(max-width:1100px){.client-case{grid-template-columns:1fr;padding:44px}.client-case-visual{max-width:640px;width:100%;margin-inline:auto}}
 @media(max-width:700px){.client-case{padding:28px 20px 30px;border-radius:24px;gap:34px;margin-bottom:64px}.client-case-stats{gap:10px}.client-case-stats div{padding:14px}.client-case-stats dt{font-size:24px}.client-case-stats dd{font-size:13px}.client-case-sites{grid-template-columns:1fr}.client-case-visual{min-height:0}.cc-phone{border-radius:20px;padding:6px}.cc-phone-screen{border-radius:15px}.cc-browser{padding-top:18px;border-radius:10px}.cc-browser:after{display:none}.concepts-head{display:block}.concepts-head p{margin-top:8px}}
@@ -63,3 +63,7 @@
   .client-case--single .client-case-preview{margin-top:26px}
 }
 @media(max-width:700px){.client-case--single{padding-block:28px}}
+
+#works .client-case--single{margin-bottom:0}
+#concepts{scroll-margin-top:80px}
+#concepts .section{padding-top:0}
