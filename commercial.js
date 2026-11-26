@@ -52,10 +52,11 @@
       decisions:[['От обзора к заказу','На рабочем столе видны заказы и загрузка команды. Из обзора можно перейти к конкретной задаче.'],['Единая рабочая среда','Заказы, сотрудники и расписание связаны в одном интерфейсе — можно оценить логику сервиса, а не только его первый экран.']],
       result:'FLOW — самостоятельный проект. Заказы и данные в демо вымышлены; интерфейс не подтверждает наличие коммерческого внедрения, защищённой серверной CRM или результатов продаж.'
     }:data.cases[id];
-    const image=id==='flow'?'images/commercial/flow.webp':`images/project-screens/${id}-hero.webp`;
+    const imageExt=p.imageExt||'webp';
+    const image=id==='flow'?'images/commercial/flow.webp':`images/project-screens/${id}-hero.${imageExt}`;
     const isClient=p.kind==='client';
     const caseKind=isClient?'КЛИЕНТСКИЙ ПРОЕКТ · ЗАПУЩЕН':'САМОСТОЯТЕЛЬНЫЙ ПРОЕКТ';
-    $('#case-content').innerHTML=`<div class="case-header${isClient?' case-header--client':''}"><p class="eyebrow">${p.type} / ${caseKind}</p><h2 id="case-title">${p.name}</h2><p>${p.description}</p><div class="case-actions"><a class="button button-dark" href="${urlFor(p)}" target="_blank" rel="noopener">Открыть работающий сайт</a><button class="text-link" data-case-brief="${id}">Обсудить похожую задачу</button></div><button class="text-link case-share" data-copy-case="${id}">Скопировать ссылку на проект</button><input class="case-permalink" aria-label="Прямая ссылка на проект" readonly value="${caseUrl(id)}" hidden><p class="fine-print" id="case-share-status" role="status"></p></div><img class="case-main-image" src="${image}" alt="${p.name} — первый экран"><div class="case-body"><div class="case-context"><div><span>ЗАДАЧА</span><p>${c?.brief || p.description}</p></div><div><span>МОЯ РОЛЬ</span><p>${c?.role || 'Концепция, структура, дизайн, адаптивная вёрстка и разработка интерактивных сценариев.'}</p></div></div>${c ? c.decisions.map(([title,text],i)=>`<article class="case-decision"><h3>0${i+1} / ${title}</h3><p>${text}</p></article>`).join('') : `<div class="project-tags">${p.features.map(f=>`<span>${f}</span>`).join('')}</div>`}<p class="case-note">${c?.result || 'Самостоятельный концепт с работающим интерфейсом. Бренд и предложения вымышлены. Реальные клиентские заказы и показатели продаж не заявляются.'}</p>${id==='flow'?'':`<img class="case-detail-image" src="images/project-screens/${id}-detail.webp" loading="lazy" alt="${p.name} — ${isClient?'каталог автомобилей на работающем сайте':'интерактивные возможности сайта'}">`}<div class="case-footer"><a class="button button-dark" href="${urlFor(p)}" target="_blank" rel="noopener">${isClient?'Открыть сайт':'Попробовать демо'}</a><button class="text-link" data-case-brief="${id}">Обсудить похожую задачу</button></div></div>`;
+    $('#case-content').innerHTML=`<div class="case-header${isClient?' case-header--client':''}"><p class="eyebrow">${p.type} / ${caseKind}</p><h2 id="case-title">${p.name}</h2><p>${p.description}</p><div class="case-actions"><a class="button button-dark" href="${urlFor(p)}" target="_blank" rel="noopener">Открыть работающий сайт</a><button class="text-link" data-case-brief="${id}">Обсудить похожую задачу</button></div><button class="text-link case-share" data-copy-case="${id}">Скопировать ссылку на проект</button><input class="case-permalink" aria-label="Прямая ссылка на проект" readonly value="${caseUrl(id)}" hidden><p class="fine-print" id="case-share-status" role="status"></p></div><img class="case-main-image" src="${image}" alt="${p.name} — первый экран"><div class="case-body"><div class="case-context"><div><span>ЗАДАЧА</span><p>${c?.brief || p.description}</p></div><div><span>МОЯ РОЛЬ</span><p>${c?.role || 'Концепция, структура, дизайн, адаптивная вёрстка и разработка интерактивных сценариев.'}</p></div></div>${c ? c.decisions.map(([title,text],i)=>`<article class="case-decision"><h3>0${i+1} / ${title}</h3><p>${text}</p></article>`).join('') : `<div class="project-tags">${p.features.map(f=>`<span>${f}</span>`).join('')}</div>`}<p class="case-note">${c?.result || 'Самостоятельный концепт с работающим интерфейсом. Бренд и предложения вымышлены. Реальные клиентские заказы и показатели продаж не заявляются.'}</p>${id==='flow'?'':`<img class="case-detail-image" src="images/project-screens/${id}-detail.${imageExt}" loading="lazy" alt="${p.name} — ${c?.detailAlt||(isClient?'каталог автомобилей на работающем сайте':'интерактивные возможности сайта')}">`}<div class="case-footer"><a class="button button-dark" href="${urlFor(p)}" target="_blank" rel="noopener">${isClient?'Открыть сайт':'Попробовать демо'}</a><button class="text-link" data-case-brief="${id}">Обсудить похожую задачу</button></div></div>`;
     if(!$('#case-dialog').open)show($('#case-dialog'));else $('#case-dialog').scrollTop=0;
     if(changeUrl){const u=new URL(location.href);u.searchParams.set('project',id);u.hash='works';history.pushState(null,'',u);}
   }
@@ -71,6 +72,15 @@
   const initialCase=new URL(location.href).searchParams.get('project');if(initialCase)openCase(initialCase,false);
 
   const form=$('#brief-form'), result=$('#brief-result');
+  const briefFormat=$('#brief-format');
+  const seoFormat='SEO-продвижение';
+  function updateBriefFields(){
+    const isSeo=briefFormat.value===seoFormat;
+    $('#brief-budget-field').hidden=isSeo;
+    $('#brief-budget').disabled=isSeo;
+    $('label[for="brief-time"]').textContent=isSeo?'Когда начать продвижение?':'Когда нужен запуск?';
+  }
+  briefFormat.addEventListener('change',updateBriefFields);
   let briefProject='',briefEstimate='',preparedFromContact=false;
   function openBrief(format,task,project='',estimate=''){
     briefProject=project;briefEstimate=estimate;preparedFromContact=false;
@@ -80,6 +90,7 @@
     $('#edit-brief').textContent='Изменить ответы';
     $('#brief-format').value=format;
     if(!$('#brief-format').value)$('#brief-format').value='Помогите выбрать формат';
+    updateBriefFields();
     if(task)$('#brief-business').value=task;
     form.hidden=false;result.hidden=true;show($('#brief-dialog'));
   }
@@ -103,7 +114,8 @@
     if(business.length<5){$('#brief-business').setCustomValidity('Опишите задачу чуть подробнее — хотя бы 5 символов.');$('#brief-business').reportValidity();return;}
     const f=new FormData(form);
     const site=String(f.get('site')||'').trim();
-    showPreparedMessage(`Кирилл, привет! Хочу обсудить проект.\n\nФормат: ${f.get('format')}${site?`\nМой сайт: ${site}`:''}${briefProject?`\nПример из портфолио: ${caseUrl(briefProject)}`:''}\nЗадача: ${business}\nБюджет: ${f.get('budget')}\nЗапуск: ${f.get('time')}${briefEstimate?`\n\nРасчёт с сайта:\n${briefEstimate}`:''}\n\nПодскажите, с чего лучше начать?`);
+    const budget=f.has('budget')?`\nБюджет: ${f.get('budget')}`:'';
+    showPreparedMessage(`Кирилл, привет! Хочу обсудить проект.\n\nФормат: ${f.get('format')}${site?`\nМой сайт: ${site}`:''}${briefProject?`\nПример из портфолио: ${caseUrl(briefProject)}`:''}\nЗадача: ${business}${budget}\n${f.get('format')===seoFormat?'Старт продвижения':'Запуск'}: ${f.get('time')}${briefEstimate?`\n\nРасчёт с сайта:\n${briefEstimate}`:''}\n\nПодскажите, с чего лучше начать?`);
   });
   $('#brief-message').addEventListener('input',syncBriefLink);
   $('#edit-brief').addEventListener('click',()=>{
@@ -141,7 +153,7 @@
     const q=calculatorQuote();
     const estimate=`Сайт · ${q.blocks} блоков\nДизайн: ${q.design.label}\nSEO-настройка: ${q.seo?'нужна':'не нужна'}\nПодключение аналитики: ${q.analytics?'нужно':'не нужно'}\nСтоимость по калькулятору: ${money(q.total)}`;
     openBrief('Помогите выбрать формат','','',estimate);
-    $('#brief-budget').value=q.total<50000?'20–50 тыс. ₽':q.total<90000?'50–90 тыс. ₽':q.total<150000?'90–150 тыс. ₽':'От 150 тыс. ₽';
+    $('#brief-budget').value=q.total<60000?'25–60 тыс. ₽':q.total<110000?'60–110 тыс. ₽':q.total<150000?'110–150 тыс. ₽':'От 150 тыс. ₽';
   });
   updateCalculator();
   $('#calc-brief').disabled=false;

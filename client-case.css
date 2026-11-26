@@ -49,3 +49,17 @@
 /* Phones and tablets: the devices come right after the heading and lead, the facts follow */
 @media(max-width:1100px){.client-case{row-gap:0}.client-case-copy{display:contents}.client-case-eyebrow{order:1;justify-self:start}.client-case h3{order:2}.client-case-lead{order:3;margin-bottom:28px}.client-case-visual{order:4;margin-bottom:34px}.client-case-stats{order:5}.client-case-sites{order:6}}
 @media(max-width:700px){.client-case-eyebrow{font-size:12px;margin-bottom:18px}.client-case-lead{font-size:16px}}
+
+.client-case:has(+ .client-case--single){margin-bottom:24px}
+.client-case--single{padding-block:38px}
+.client-case--single .client-case-lead{margin-bottom:18px}
+.client-case-status{color:#b9c9c4;font-size:14px;line-height:1.5}
+.client-case--single .cc-site-links{margin-top:18px}
+.client-case--single .cc-site-links a{color:#8de8d6;border-color:#8de8d680}
+.client-case-preview{display:block;min-width:0;overflow:hidden;border:1px solid #ffffff27;border-radius:14px}
+.client-case-preview img{display:block;width:100%;height:auto}
+@media(max-width:1100px){
+  .client-case--single .client-case-copy{display:block}
+  .client-case--single .client-case-preview{margin-top:26px}
+}
+@media(max-width:700px){.client-case--single{padding-block:28px}}
