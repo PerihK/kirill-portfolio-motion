@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir,mkdtemp,symlink,cp,access} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 const root=import.meta.dirname;
-const base='/kirill-portfolio-motion/';
+const base='/';
 const sources={
   poryadok:{path:resolve(root,'../../работы/poryadok-demo'),commit:'b12fd9f0652897a9b20373f688b01f6b91ceea2f'},
   // The original standalone portfolio demo, before account/API functionality.

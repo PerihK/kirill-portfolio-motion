@@ -13,4 +13,4 @@ let parent='';
 if(remote){parent=remote.split(/\s+/)[0];run(['fetch','--no-tags','origin','refs/heads/gh-pages']);if(run(['rev-parse',parent+'^{tree}'])===tree){console.log('GitHub Pages export is already current.');process.exit(0);}}
 const commit=run(['commit-tree',tree,...(parent?['-p',parent]:[])],`Publish GitHub Pages from ${source}\n`);
 run(['push','--no-follow-tags','origin',commit+':refs/heads/gh-pages']);
-console.log(JSON.stringify({sourceCommit:source,pagesCommit:commit,url:'https://perihk.github.io/kirill-portfolio-motion/'}));
+console.log(JSON.stringify({sourceCommit:source,pagesCommit:commit,url:'https://kiriw.ru/'}));

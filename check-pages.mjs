@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFile,readdir,stat} from 'node:fs/promises';
-import {resolve,dirname,extname,relative} from 'node:path';
+import {resolve,extname,relative} from 'node:path';
 const root=resolve(import.meta.dirname,'dist');
-const base='/kirill-portfolio-motion/';
-const origin='https://perihk.github.io';
+const base='/';
+const origin='https://kiriw.ru';
 let files=0,bytes=0,links=0;
 async function walk(folder){
   for(const item of await readdir(folder,{withFileTypes:true})){
@@ -14,12 +14,13 @@ async function walk(folder){
     const extension=extname(path);if(!['.html','.css','.js'].includes(extension))continue;
     const text=await readFile(path,'utf8');
     assert.ok(!/https?:\/\/[^\s"'<>]*\.vercel\.app/.test(text),'Vercel dependency remains: '+relative(root,path));
+    assert.ok(!text.includes('/kirill-portfolio-motion/demos/'),'Old Pages asset path: '+relative(root,path));
     if(extension==='.js'){
       const preload=text.match(/m\.f=\[(.*?)\]/);
       if(preload)for(const dep of JSON.parse('['+preload[1]+']')){
         if(!dep.includes('demos/lesno/'))continue;
-        assert.ok(dep.startsWith('kirill-portfolio-motion/demos/lesno/'),'Unscoped Vite preload map: '+dep);
-        await stat(resolve(root,dep.slice('kirill-portfolio-motion/'.length)));
+        assert.ok(dep.startsWith('demos/lesno/'),'Unscoped Vite preload map: '+dep);
+        await stat(resolve(root,dep));
       }
     }
     const refs=extension==='.html'?[...text.matchAll(/(?:src|href)=["']([^"']+)["']/g)]:extension==='.css'?[...text.matchAll(/url\(\s*["']?([^)'"\s]+)["']?\s*\)/g)]:[];
@@ -36,6 +37,7 @@ async function walk(folder){
 }
 await walk(root);
 await stat(resolve(root,'.nojekyll'));
+assert.equal((await readFile(resolve(root,'CNAME'),'utf8')).trim(),new URL(origin).hostname);
 const home=await readFile(resolve(root,'index.html'),'utf8');
 assert.ok(home.includes('rel="canonical" href="'+origin+base+'"'));
 const exported=await readFile(resolve(root,'demos/poryadok/index.html'),'utf8');
