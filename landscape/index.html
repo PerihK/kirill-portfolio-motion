@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ea">
-  <meta name="description" content="Кирилл Перих. Сайты для питомников и ландшафтных студий: оптовый заказ растений, портфолио садов и инструменты для работы с заявками.">
-  <title>Кирилл Перих — сайты для питомников и ландшафтных студий</title>
+  <meta name="description" content="Кирилл Перих. Сайты и системы заказов для питомников и студий. Попробуйте оптовый заказ растений и посмотрите портфолио садов.">
+  <title>Кирилл Перих — сайты и системы заказов для питомников и студий</title>
   <link rel="canonical" href="https://kiriw.ru/landscape/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./landscape.css">
@@ -14,62 +14,49 @@
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="masthead wrap">
     <p class="name">Кирилл Перих</p>
-    <a class="contact-link" href="https://t.me/KiriwPerih">Написать Кириллу</a>
+    <a class="text-link header-contact" href="https://t.me/KiriwPerih">Написать в Telegram</a>
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Сайты для питомников и <span>ландшафтных студий</span></h1>
-        <p>Делаю каталоги с оптовым заказом, сайты с портфолио садов и внутренние инструменты для работы с заявками.</p>
-        <div class="hero-actions">
+    <div class="intro wrap">
+      <h1>Сайты и системы заказов <span>для питомников и студий</span></h1>
+      <nav class="project-nav" aria-label="Выбрать пример">
+        <a href="#nursery">Питомникам</a>
+        <a href="#studio">Студиям</a>
+      </nav>
+    </div>
+
+    <section class="portfolio wrap" id="examples" aria-label="Примеры работ">
+      <article class="project" id="nursery" aria-labelledby="order-title">
+        <header class="project-header">
+          <div>
+            <h2 id="order-title">Заказ из каталога питомника</h2>
+            <p>Покупатель собирает заказ, менеджер получает список и подтверждает наличие.</p>
+          </div>
           <a class="button button-primary" data-demo="wholesale" href="https://perihk.github.io/ryzhiki-demo/">Попробовать оптовый заказ</a>
-          <a class="button button-outline" href="../demos/lesno/">Посмотреть сайт студии</a>
-        </div>
-      </div>
-      <figure class="hero-art">
-        <picture>
-          <source media="(max-width: 620px)" srcset="../demos/lesno/images/forest-mobile.webp" width="800" height="533">
-          <img src="../demos/lesno/images/forest-1600.webp" srcset="../demos/lesno/images/forest-800.webp 800w, ../demos/lesno/images/forest-1600.webp 1536w" sizes="(max-width: 840px) 92vw, (max-width: 1440px) 51vw, 711px" width="1536" height="1024" fetchpriority="high" alt="Плиты каменной дорожки ведут через посадки и сосны к деревянному павильону">
-        </picture>
-        <figcaption>Лесной сад <span>Визуализация из проекта ЛЕСНО</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="portfolio wrap" id="examples" aria-labelledby="examples-title">
-      <header class="section-header">
-        <h2 id="examples-title">Два отраслевых примера</h2>
-      </header>
-
-      <article class="project project-order" aria-labelledby="order-title">
-        <div class="project-copy">
-          <p class="project-kind">Интерактивное демо</p>
-          <h3 id="order-title">Оптовый заказ растений</h3>
-          <p class="project-description">Покупатель выбирает сорт, контейнер и количество. Менеджер получает список и подтверждает наличие.</p>
-          <a class="button button-outline" data-demo="wholesale" href="https://perihk.github.io/ryzhiki-demo/">Попробовать заказ</a>
-        </div>
-        <figure class="order-figure">
+        </header>
+        <figure class="project-figure">
           <div class="order-pair">
             <img class="order-plant" src="./images/order-plant.webp" alt="Карточка Angels Blush с выбранным контейнером C25, количеством 8 штук и суммой 57 600 ₽" width="776" height="1356" loading="lazy" decoding="async">
-            <img class="order-manager" src="./images/order-manager.webp" alt="Экран «Что увидит менеджер» с позицией Angels Blush, контейнером C25, количеством 8 штук и итогом 57 600 ₽ без НДС" width="780" height="2144" loading="lazy" decoding="async">
+            <img class="order-manager" src="./images/order-manager-detail.webp" alt="Фрагменты экрана «Что увидит менеджер». Нужно подтвердить наличие. Angels Blush, контейнер C25, 8 штук, итог 57 600 ₽ без НДС." width="780" height="1032" fetchpriority="high" decoding="async">
           </div>
-          <figcaption>Экран демонстрационной заявки</figcaption>
+          <figcaption><span class="order-plant-caption">Карточка растения и фрагменты заявки</span><span class="order-mobile-caption">Фрагменты заявки менеджеру</span></figcaption>
         </figure>
       </article>
 
-      <article class="project project-studio" aria-labelledby="studio-title">
-        <div class="project-copy">
-          <p class="project-kind">Концепт сайта студии</p>
-          <h3 id="studio-title">ЛЕСНО</h3>
-          <p class="project-description">Сайт ландшафтной студии с проектами садов и формой, которая собирает задание на участок и позволяет его сохранить.</p>
-          <a class="button button-outline" href="../demos/lesno/">Открыть ЛЕСНО</a>
-        </div>
-        <figure class="studio-figure">
-          <picture>
-            <source media="(max-width: 640px)" srcset="./images/lesno-project-mobile.webp" width="716" height="1218">
-            <img src="./images/lesno-project.webp" width="1600" height="774" alt="Проект ЛЕСНО «На стороне камня»: террасы и ступени среди посадок рядом с описанием сада" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>«На стороне камня» <span>Проект в интерфейсе ЛЕСНО</span></figcaption>
+      <article class="project" id="studio" aria-labelledby="studio-title">
+        <header class="project-header">
+          <div>
+            <h2 id="studio-title">ЛЕСНО — сайт ландшафтной студии</h2>
+            <p>Проекты садов и форма задания на участок.</p>
+          </div>
+          <a class="button button-outline" href="../demos/lesno/">Открыть сайт студии</a>
+        </header>
+        <figure class="project-figure">
+          <div class="studio-image">
+            <img src="../demos/lesno/images/stone-800.webp" srcset="../demos/lesno/images/stone-800.webp 800w, ../demos/lesno/images/stone-1600.webp 1536w" sizes="(max-width: 960px) 92vw, 40vw" width="800" height="533" alt="Каменные ступени, террасы с посадками и деревянный дом в саду ЛЕСНО" loading="lazy" decoding="async">
+          </div>
+          <figcaption><strong>«На стороне камня»</strong><span>Визуализация из проекта</span></figcaption>
         </figure>
       </article>
     </section>
