@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-// Edit this URL and run node prepare-landscape.mjs to regenerate both direct links.
+// Edit this URL and run node prepare-landscape.mjs to update the direct link.
 const wholesaleDemo = new URL('https://perihk.github.io/ryzhiki-demo/');
 if (wholesaleDemo.protocol !== 'https:') throw new Error('The demo URL must use HTTPS.');
 
@@ -13,5 +13,5 @@ const updated = html.replace(/(<a\b[^>]*\bdata-demo="wholesale"[^>]*\bhref=")[^"
   return before + escapedUrl + after;
 });
 
-if (links !== 2) throw new Error('Expected two direct wholesale demo links.');
+if (links !== 1) throw new Error('Expected one direct wholesale demo link.');
 if (updated !== html) await writeFile(page, updated);
