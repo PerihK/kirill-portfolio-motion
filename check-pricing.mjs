@@ -9,8 +9,8 @@ for(const [format,amount] of [['landing',25000],['business',60000],['automation'
   assert.equal(plans[format].base,amount,format+' keeps the advertised package price');
   assert.ok(html.includes((amount/1000)+' 000 <small>₽</small>'),format+' price is visible');
 }
-assert.equal(plans.seo.base,30000);
-assert.ok(html.includes('30 000 ₽</strong> в месяц за сайт'));
+assert.equal(plans.seo.base,20000);
+assert.ok(html.includes('20 000 ₽</strong> в месяц за сайт'));
 for(const [design,min,max] of [['basic',25000,60000],['individual',30000,90000],['premium',50000,150000]]){
   assert.equal(estimate({design,blocks:5}).total,min);
   assert.equal(estimate({design,blocks:15}).total,max);
@@ -18,7 +18,9 @@ for(const [design,min,max] of [['basic',25000,60000],['individual',30000,90000],
   for(let blocks=5;blocks<=15;blocks++){
     const q=estimate({design,blocks});
     assert.ok(q.total>=min&&q.total<=max&&q.total>previous,'Each extra block increases the price within the selected design cap');
-    assert.equal(estimate({design,blocks,seo:false,analytics:false}).total,q.total,'Included settings must not create hidden charges');
+    assert.equal(estimate({design,blocks,seo:false,analytics:false}).total,q.total,'Development price stays separate from monthly SEO');
+    assert.equal(estimate({design,blocks,seo:true}).monthlySeo,20000,'Monthly SEO reflects 20k RUB per site');
+    assert.equal(estimate({design,blocks,seo:false}).monthlySeo,0,'Monthly SEO is 0 when disabled');
     previous=q.total;
   }
 }
