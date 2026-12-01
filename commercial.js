@@ -146,14 +146,22 @@
   function updateCalculator(){
     const q=calculatorQuote();
     $('#calc-total').textContent=money(q.total);
+    const monthly=$('#calc-monthly');
+    if(monthly){
+      monthly.hidden=!q.monthlySeo;
+      monthly.textContent=q.monthlySeo?`+ ${money(q.monthlySeo)}/мес · SEO-продвижение (1 сайт)`:'';
+    }
     $('#calc-blocks-label').textContent=q.blocks+' блоков';
     $('#calc-blocks').setAttribute('aria-valuetext',q.blocks+' блоков');
     $('#calc-blocks').style.setProperty('--range-progress',((q.blocks-5)/10*100)+'%');
   }
-  document.querySelectorAll('#calc-blocks,input[name="calc-design"],#calc-seo,#calc-analytics').forEach(input=>input.addEventListener('input',updateCalculator));
+  document.querySelectorAll('#calc-blocks,input[name="calc-design"],#calc-seo,#calc-analytics').forEach(input=>{
+    input.addEventListener('input',updateCalculator);
+    input.addEventListener('change',updateCalculator);
+  });
   $('#calc-brief').addEventListener('click',()=>{
     const q=calculatorQuote();
-    const estimate=`Сайт · ${q.blocks} блоков\nДизайн: ${q.design.label}\nSEO-настройка: ${q.seo?'нужна':'не нужна'}\nПодключение аналитики: ${q.analytics?'нужно':'не нужно'}\nСтоимость по калькулятору: ${money(q.total)}`;
+    const estimate=`Сайт · ${q.blocks} блоков\nДизайн: ${q.design.label}\nSEO-продвижение: ${q.monthlySeo?`+${money(q.monthlySeo)}/мес за 1 сайт`:'не нужно'}\nПодключение аналитики: ${q.analytics?'нужно (включено)':'не нужно'}\nРазработка по калькулятору: ${money(q.total)}${q.monthlySeo?`\nПродвижение: ${money(q.monthlySeo)}/мес за 1 сайт`:''}`;
     openBrief('Помогите выбрать формат','','',estimate);
     $('#brief-budget').value=q.total<60000?'25–60 тыс. ₽':q.total<110000?'60–110 тыс. ₽':q.total<150000?'110–150 тыс. ₽':'От 150 тыс. ₽';
   });
