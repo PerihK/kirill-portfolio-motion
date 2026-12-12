@@ -13,8 +13,44 @@ const filmState={lead:1.55,offset:0,time:0,light:0},atlas=document.createElement
 let drawStrip,dragging,cellWidth=0,hover=null,lit=null,selected=0,locked=false,pausedUntil=0;
 const wrap=n=>((n%4)+4)%4;
 const nearest=(i,x)=>i+4*Math.round((x-i)/4);
+const inserts=document.querySelector('.inserts'),thaw=document.querySelector('.thaw');
+let manualSeason=false;
+function describeGarden(){
+ const copy=manualSeason||motion.matches
+  ? 'Сайт ландшафтного бюро на Урале. Выберите сезон, чтобы рассмотреть сад в разное время года.'
+  : projects[0].text;
+ if($('.case p').textContent!==copy)$('.case p').textContent=copy;
+}
+function setGardenSeason(name){
+ manualSeason=true;
+ describeGarden();
+ season=name;
+ const scene=layers.back.firstElementChild;
+ scene.src=filmBackdrop();
+ thaw.style.opacity='0';
+ seasons.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.name===name));
+ if(!motion.matches)scene.animate([{filter:'brightness(.65)'},{filter:'brightness(1)'}],{duration:540});
+}
+function scrubGarden(fraction){
+ const base=layers.back.firstElementChild;
+ if(manualSeason&&scrollY<range*.68){
+  manualSeason=false;
+  base.src=posters[0].src;
+  describeGarden();
+ }
+ if(manualSeason)return;
+ // A soft travelling exposure keeps the cabin and the path registered.
+ const stop=clamp(fraction);
+ thaw.style.opacity=stop>0?'1':'0';
+ thaw.style.maskImage=stop===1?'none':'linear-gradient(100deg,#000 '+(stop*112-12)+'%,transparent '+stop*112+'%)';
+ const visible=stop>=.5?'summer':'winter';
+ if(visible!==season){
+  season=visible;
+  seasons.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.name===season));
+ }
+}
 function filmBackdrop(){
- return project?posters[project].src:'assets/set/'+season+'-1920.webp';
+ return project?posters[project].src:'assets/set/'+(manualSeason?season:'winter')+'-1920.webp';
 }
 function syncFilm(i,animate){
  stage.dataset.frame=i;
@@ -253,22 +289,28 @@ function renderFilm(p){
  layers.back.style.visibility=curtain>0?'visible':'hidden';
  layers.back.style.opacity=drawStrip?Number(curtain>0):curtain;
  layers.back.style.setProperty('--veil',inCase);
- const bg=layers.back.firstElementChild;
- bg.style.transform='scale('+(1.018+.12*inCase)+')';
- bg.style.filter='blur('+px(inCase*[7,6,5,4][project])+')';
+ const progress=motion.matches?0:step(0,.84,(scrollY-range)/H);
+ if(!project)scrubGarden(progress);
+ stage.style.setProperty('--settle',inCase);
+ const shift=!project&&!compact?inCase:0;
+ layers.back.style.setProperty('--pan',shift);
+ layers.back.style.setProperty('--zoom',1.018+.25*shift+.046*progress);
  const scale=mix(Math.min(W*.96,H*1.45)/deviceSize,1,inCase);
  const cx=mix(W*.5,W*(compact?.5:land?.738:.68),inCase);
  const cy=mix(H*.5,compact?headH+deviceSize*.3125+(H<=700?7:H*.031):H*.489,inCase);
  const x=cx-deviceSize*scale/2,y=cy-deviceSize*.3125*scale;
- rig.style.visibility=p>.684?'visible':'hidden';
- rig.style.opacity=step(.68,.807,p);
  const approach=1-inCase;
  const tilt=[0,-14,0,10][project]*approach;
  const slide=[0,.14,0,-.11][project]*W*approach;
  const rise=project===2?H*.24*approach:0;
+ const show=project&&p>.684;
+ rig.style.visibility=inserts.style.visibility=show?'visible':'hidden';
+ rig.style.opacity=step(.68,.807,p);
+ inserts.style.opacity=step(.79,.98,p);
  rig.style.transform='translate3d('+px(x+slide)+','+px(y+rise)+',0) scale('+scale+') perspective(120vw) rotateY('+tilt+'deg)';
- rig.style.clipPath=project===2?'inset('+42*approach+'% 0 0)':'none';
- model.style.transform=pose.swing?'perspective(120vw) rotateY('+pose.swing*16+'deg)':'none';
+ inserts.style.width=px(deviceSize);
+ inserts.style.transform='translate3d('+px(cx-deviceSize*.5)+','+px(cy-deviceSize*.3125)+',0)';
+ stage.style.setProperty('--track',progress);
  Object.assign(hit.style,{visibility:ready?'visible':'hidden',left:px(x),top:px(y),width:px(deviceSize*scale),height:px(deviceSize*.625*scale)});
  for(const el of [panel,list,document.querySelector('.browse')]){
   el.style.visibility=info>0?'visible':'hidden';el.style.opacity=info;
