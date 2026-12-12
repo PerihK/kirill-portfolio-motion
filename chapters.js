@@ -134,7 +134,87 @@ function clap(){
 }
 slate.onpointerenter=clap;
 $('.invitation .pill').onpointerenter=clap;
-const bio=$('#about'), portraitImage=$('#about img'), priceSection=$('#price');
+const bio=$('#about'),album=$('.prints'),prints=all('.print'),priceSection=$('#price');
+let currentPrint=0,grab=null;
+function shuffle(direction,dx=0){
+ const front=prints[currentPrint];
+ const count=prints.length;
+ currentPrint=(currentPrint+direction+count)%count;
+ prints.forEach((card,i)=>{
+  card.getAnimations().forEach(a=>a.cancel());
+  card.dataset.layer=(i-currentPrint+count)%count;
+  card.setAttribute('aria-hidden',i!==currentPrint);
+ });
+ album.setAttribute('aria-label',prints[currentPrint].querySelector('img').alt+'. Снимок '+(currentPrint+1)+' из '+count+'. Перелистнуть');
+ if(motion.matches)return;
+ // The print crosses behind the stack at the far end of the throw.
+ const side=dx?Math.sign(dx):-direction;
+ const backLayer=direction===1?1:2;
+ const path=[
+  {translate:dx+'px 0',rotate:dx*.06+'deg',zIndex:4,offset:0},
+  {translate:side*88+'% -9%',rotate:side*20+'deg',zIndex:4,offset:.4},
+  {translate:side*88+'% -9%',rotate:side*20+'deg',zIndex:backLayer,offset:.401},
+  {translate:'0px 0',rotate:'0deg',zIndex:backLayer,offset:1}
+ ];
+ front.animate(path,{duration:670,easing:'cubic-bezier(.27,.64,.28,1)'});
+}
+album.onpointerdown=e=>{
+ if(grab||e.button!==0||!e.isPrimary)return;
+ grab={id:e.pointerId,x:e.clientX};
+ album.setPointerCapture(e.pointerId);
+};
+album.onpointermove=e=>{
+ if(grab?.id!==e.pointerId||motion.matches)return;
+ const dx=Math.max(-120,Math.min(120,e.clientX-grab.x));
+ const front=prints[currentPrint];
+ front.style.translate=dx+'px 0';
+ front.style.rotate=dx*.06+'deg';
+};
+function dropPrint(e){
+ if(grab?.id!==e.pointerId)return;
+ const dx=e.clientX-grab.x;
+ grab=null;
+ const front=prints[currentPrint];
+ front.style.translate=front.style.rotate='';
+ if(e.type==='pointerup'){
+  if(Math.abs(dx)>24)shuffle(dx>0?-1:1,Math.sign(dx)*Math.min(120,Math.abs(dx)));
+  else shuffle(1);
+ }
+}
+album.onpointerup=album.onpointercancel=album.onlostpointercapture=dropPrint;
+album.onclick=e=>{if(!e.detail)shuffle(1)};
+all('.photo-controls button').forEach((btn,i)=>btn.onclick=()=>shuffle(i?1:-1));
+album.onkeydown=e=>{
+ if(['ArrowRight','ArrowLeft'].includes(e.key))shuffle(e.key==='ArrowRight'?1:-1);
+};
+
+// A local illustration of the owner's view. No API and no client data.
+const editor=$('#editor'),itemTitle=$('#item-title'),itemPrice=$('#item-price');
+const covers=all('#editor fieldset button'),preview=$('.sample-service');
+function previewService(){
+ itemPrice.value=itemPrice.value.replace(/\D/g,'').slice(0,7);
+ preview.querySelector('strong').textContent=itemTitle.value.trim()||'Название услуги';
+ preview.querySelector('span').textContent=itemPrice.value?Number(itemPrice.value).toLocaleString('ru-RU')+' ₽ / час':'Цена по запросу';
+}
+function pickCover(index){
+ covers.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+ const image=preview.querySelector('img');
+ image.src=covers[index].querySelector('img').src;
+ if(!motion.matches)image.animate([{opacity:.55},{opacity:1}],{duration:280});
+}
+covers.forEach((button,i)=>button.onclick=()=>pickCover(i));
+itemTitle.oninput=itemPrice.oninput=previewService;
+$('.reset-demo').onclick=()=>{
+ itemTitle.value=itemTitle.defaultValue;
+ itemPrice.value=itemPrice.defaultValue;
+ pickCover(0);
+ previewService();
+};
+all('.editor-open').forEach(button=>button.onclick=()=>{
+ previewService();
+ editor.showModal();
+ editor.scrollTop=0;
+});
 const darkHeader=() => scrollY+headH/2>=bio.offsetTop && scrollY+headH/2<priceSection.offsetTop;
 function renderChapters(){
  header.classList.toggle('dark-section',darkHeader());
@@ -156,9 +236,8 @@ function renderChapters(){
  }
  const b=bio.getBoundingClientRect();
  if(b.top<H&&b.bottom>0){
-  const progress=reduced?.5:clamp((H-b.top)/(H+b.height));
-  const y=Math.min(headH,Math.max(0,headH-b.top));
-  portraitImage.style.transform='translateY('+y+'px) scale('+(2.36-.4*progress)+')';
+  const rise=reduced?0:1-step(0,.92,(H-b.top)/H);
+  album.style.setProperty('--rise',rise);
  }
  const price=priceSection.getBoundingClientRect();
  if(price.top<H&&price.bottom>0&&typeof renderRoll==='function')renderRoll(reduced?.5:clamp((H-price.top)/(H+price.height)));

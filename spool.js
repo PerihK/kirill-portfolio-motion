@@ -26,7 +26,7 @@ function createRoll(){
   return (t,i)=>{
    if(current===i)return;
    current=i;
-   rollCanvas.style.background='center / contain no-repeat url(assets/details/roll-'+i+'.webp?v=2)';
+   rollCanvas.style.background='center / contain no-repeat url(assets/details/roll-'+i+'.webp?v=3)';
   };
  }
  const program=gl.createProgram();
@@ -134,7 +134,7 @@ function createRoll(){
   }
   print('KIRIW',698,410,652,'1000 354px Arial');
   pen.fillStyle=ink;pen.fillRect(10,460,2028,162);
-  print(['01  /  СТРАНИЦА','02  /  КАТАЛОГ','03  /  CRM'][i],735,565,402,'bold 71px Arial',paper);
+  print(['01  /  СТРАНИЦА','02  /  АДМИНКА','03  /  CRM'][i],735,565,402,'bold 71px Arial',paper);
   print('35MM',1180,560,136,'bold 55px monospace',paper);
   print(number(i),1010,900,296,'bold 306px Arial');
   print('PROCESS   C-41',747,743,202,'bold 39px monospace');
