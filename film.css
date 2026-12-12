@@ -1,0 +1,120 @@
+:root{--ink:#131311;--paper:#f6f5f0;--a:#ff501b;--edge:3.75vw}
+body,.stage{background:var(--paper)}
+header{color:var(--ink)}
+.brand svg{color:inherit}
+header .pill{color:var(--paper);background:var(--ink)}
+header.negative:not(.open),header.black{color:var(--paper)}
+header.negative .pill,header.black .pill{color:var(--ink);background:var(--paper)}
+.sequence{height:302svh}
+#work{top:155svh}
+.stage{--foot:5svh}
+h1{width:calc(100% - var(--edge)*2);height:31svh;top:14svh;left:var(--edge);transform:none;padding:0;pointer-events:none}
+h1 svg{display:block;width:100%;height:100%;fill:var(--ink);overflow:visible}
+h1 path{will-change:transform}
+.strip{filter:drop-shadow(0 1.6svh 1.55svh rgba(44,34,19,.17));position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pull{position:absolute;top:42%;height:34%;width:100%;touch-action:pan-y;cursor:grab}
+.pull:active{cursor:grabbing}
+.intro{pointer-events:none;right:var(--edge);display:flex;align-items:end;justify-content:space-between;color:var(--ink)}
+.intro p{font-size:min(3.55vw,5.75svh);font-weight:550;line-height:.98;letter-spacing:-.064em}
+.intro em{font:italic 1.09em/.97 Georgia,'Times New Roman',serif;letter-spacing:-.06em}
+.start{margin:0;pointer-events:auto;font-weight:550;letter-spacing:-.041em;font-size:clamp(16px,1.52vw,28px)}
+.start span{width:3.2em;height:3.2em;color:var(--ink);transition:transform .35s,background .35s,color .35s}
+.start svg{width:1.55em;height:1.55em}
+.start:hover span{background:var(--ink);color:var(--paper);transform:translateY(4px)}
+.atmos,.browse,.case,.project-list,.device-hit,.rig{visibility:hidden}
+.atmos img{filter:none;transform:none}
+.atmos:after{opacity:var(--veil);background:linear-gradient(90deg,#090e0ded,rgba(8,12,10,.21)),linear-gradient(#05060873,transparent 35%,#04080897)}
+.stage:after{content:'';position:absolute;pointer-events:none;inset:0 0 auto;height:calc(var(--head) * 1.8);background:linear-gradient(#090f0ce0,transparent);opacity:var(--shadow,0)}
+.rig{transform-origin:0 0;perspective:none;box-shadow:0 22px 65px #090a083d;border-radius:8px}
+.kr-model,.kr-display,.kr-glass{inset:0;transform:none;border-radius:inherit;background:transparent;box-shadow:none}
+.kr-model{transform-style:flat;will-change:auto}
+.kr-glass img{object-fit:cover;backface-visibility:visible}
+.kr-shine{display:none}
+.case,.browse,.project-list{--a:#ff9262}
+.case .pill:hover{background:#ff632d}
+footer{background:var(--ink)}
+@media(max-aspect-ratio:7/6),(max-width:810px){
+ :root{--edge:5vw}
+ .intro{bottom:max(4.5svh,24px)}
+ .intro p{font-size:min(6.7vw,5.6svh)}
+ .start{font-size:clamp(14px,2.4vw,18px);gap:.65em}
+ .atmos:after{background:linear-gradient(#05100e96,#07100c40 23%,#040c09df 57%,#050b08e3)}
+}
+@media(max-width:600px) and (orientation:portrait){
+ h1{height:min(29vw,15svh);top:calc(var(--head) + 5.2svh)}
+ .intro{align-items:flex-start;flex-direction:column;gap:3.4svh}
+ .intro p{font-size:min(9vw,5.25svh)}
+ .start{width:100%;justify-content:space-between;border-top:1px solid #13131144;padding-top:1.8svh;font-size:16px}
+ .start span{height:2.6em;width:2.6em}
+ .pull{top:32%}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .intro{bottom:4svh}
+ .intro p{font-size:5.5svh}
+ .start{font-size:14px}
+ h1{top:calc(var(--head) + 2svh);height:30svh}
+}
+h1{overflow:hidden}
+header:not(.open){transition:none}
+.kr-model{will-change:auto}
+@media(min-height:531px) and (max-aspect-ratio:7/6) and (min-width:601px){
+ h1{height:min(28vw,26svh);top:15svh}
+}
+header .top-link{transition:none}
+.pull{user-select:none;-webkit-user-drag:none}
+@media(min-height:701px) and (max-width:600px) and (orientation:portrait){h1{height:min(32vw,17svh)}}
+/* Each frame is picked against the curved mesh. */
+.pull{top:26%;height:57%;cursor:default}
+.pull.over{cursor:grab}
+.pull.drag{cursor:grabbing}
+.transport{position:absolute;display:flex;align-items:center;justify-content:center;bottom:var(--foot);left:50%;transform:translateX(-50%);z-index:4;color:var(--ink);height:clamp(51px,4.87vw,90px);font-size:clamp(14px,1.08vw,21px)}
+.transport button,.frame-link{display:flex;align-items:center;justify-content:center;min-height:44px}
+.transport button{width:3.4em;transition:transform .23s}
+.transport button:hover{transform:translateX(4px)}
+.transport .back-frame:hover{transform:translateX(-4px)}
+.frame-link{gap:.65em;padding:0 .25em;min-width:9.6em}
+.frame-link span{font-size:.76em;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#6b6b64}
+.frame-link strong{font-weight:550;white-space:nowrap}
+.frame-link:hover strong{text-decoration:underline;text-underline-offset:.25em}
+.transport svg{width:1.55em;height:1.55em}
+.stage[data-frame="1"]{--tone:#ffd998}
+.stage[data-frame="2"]{--tone:#ffd1aa}
+.stage[data-frame="3"]{--tone:#a9d6ff}
+.stage[data-frame="0"]{--tone:#b8dfff}
+.stage .project-list,.stage .case{--a:var(--tone)}
+.stage[data-frame="1"] .atmos:after{background-color:#39230855}
+.stage[data-frame="2"] .atmos:after{background-color:#32181166}
+.stage[data-frame="3"] .atmos:after{background-color:#05142f66}
+@media(max-width:810px){
+ .transport{height:44px;font-size:13px}
+ .transport button{width:44px}
+}
+@media(max-width:600px) and (orientation:portrait){
+ .transport{bottom:auto;top:66%;width:90%;justify-content:space-between;font-size:15px}
+ .intro{gap:2svh;bottom:3.5svh}
+ .pull{top:26%;height:41%}
+}
+@media(orientation:portrait) and (max-width:600px) and (max-height:740px){
+ .intro{bottom:2.4svh;gap:1svh}
+ .intro p{font-size:4.45svh}
+ .start{padding-top:1svh}
+ h1{top:calc(var(--head) + 2.2svh);height:14svh}
+ .transport{top:65%}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .transport{font-size:12px;height:40px}
+ .transport button{width:38px}
+}
+@media(max-width:630px) and (orientation:landscape){
+ .frame-link{min-width:0}
+ .frame-link strong{display:none}
+}
+@media(min-width:601px) and (max-width:1100px) and (min-height:531px){
+ .intro p{font-size:min(4.16vw,5.75svh)}
+ .start{font-size:min(2.16vw,16px)}
+ .transport{font-size:clamp(12px,1.77vw,14px)}
+ .frame-link{min-width:9em}
+}
+@media(min-width:1101px) and (max-aspect-ratio:7/6){
+ .intro p{font-size:4.7vw}
+}
