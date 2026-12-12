@@ -3,7 +3,7 @@ const $ = s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const isFilm=typeof renderFilm==='function';
 const caseBackdrop=isFilm ? filmBackdrop : typeof orbitBackdrop==='function' ? orbitBackdrop : null;
 const projects=[
- {name:'Травень', type:'Авторский концепт', url:'https://perihk.github.io/traven-cinema-2/', text:'Сайт ландшафтного бюро на Урале. Показываю один и тот же сад в четыре времени года. Дальше можно выбрать растения и рассчитать стоимость сада.'},
+ {name:'Травень', type:'Авторский концепт', url:'https://perihk.github.io/traven-cinema-2/', text:'Сайт ландшафтного бюро на Урале. Прокрутите страницу, чтобы увидеть один и тот же сад зимой и летом.'},
  {name:'LSBus',type:'Клиентский сайт',url:'https://lsbus.spb.ru/', text:'Автобусы с водителем в Петербурге. Собрал каталог с фильтром по вместимости и форму, в которой сразу видны маршрут, дата и время поездки.'},
  {name:'VIP-АвтоАренда',type:'Клиентский сайт',url:'https://vip-autoarenda.ru/',text:'Аренда автомобилей с водителем. Перенёс сайт с Joomla на MODX и сделал новый дизайн. Владелец сам обновляет автопарк, тарифы и новости.'},
  {name:'Мерс-СПб',type:'Клиентский сайт',url:'https://merc-spb.ru/',text:'Второй проект для владельца VIP-АвтоАренды. Разработал отдельный стиль для парка Mercedes и перенёс каталог на MODX.'}
@@ -143,6 +143,7 @@ function updateCase(i,animate=true){
  $('.case h2').classList.toggle('long',project===2);
  $('.case h2').textContent=next.name;
  $('.case p').textContent=next.text;
+ if(isFilm&&!project)describeGarden();
  $('.seasons').hidden=project!==0;
  $('.visit').href=next.url;
  $('.peek b').textContent=next.name;
@@ -157,6 +158,15 @@ function updateCase(i,animate=true){
  const bg=$('.atmos img');
  bg.src=caseBackdrop?caseBackdrop():project||season!=='summer'?shots[project].src:'assets/garden.webp';
  if(animate&&old!==project&&!motion.matches){
+  if(isFilm){
+   const panels=[$('.inserts img:nth-child('+project+')'),rig].filter(Boolean);
+   if(project)panels.forEach((element,j)=>element.animate([
+    {translate:(dir*28)+'% '+(j?'-12%':'18%'),opacity:0},{translate:'0 0',opacity:1}
+   ],{duration:760,delay:j?0:100,fill:'backwards',easing:'cubic-bezier(.16,.76,.14,1)'}));
+   gsap.fromTo('.case-copy',{opacity:0,y:18},{opacity:1,y:0,duration:.5,overwrite:true});
+   gsap.fromTo(layers.back,{filter:'brightness(.5)'},{filter:'brightness(1)',duration:.6,overwrite:true});
+   return;
+  }
   const mask=dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)';
   shots[project].animate([{clipPath:mask,transform:'scale(1.09)'},{clipPath:'inset(0 0 0 0)',transform:'scale(1)'}],{duration:760,easing:'cubic-bezier(.68,0,.16,1)'});
   gsap.killTweensOf(pose,'swing');
@@ -166,6 +176,7 @@ function updateCase(i,animate=true){
  }
 }
 function selectSeason(name){
+ if(isFilm){setGardenSeason(name);return}
  season=name;
  const image=shots[0],source='assets/'+name+'.jpg';
  const temp=new Image();
@@ -197,6 +208,11 @@ let swipedAt=-Infinity;
 function focusWork(){
  if(performance.now()-swipedAt<350)return;
  if(!ready){go('#work');return}
+ if(isFilm&&typeof openGallery==='function'){
+  const page=project===0?sequences[0].indexOf(season+'.jpg'):[0,1,2,0][project];
+  openGallery(project,Math.max(0,page));
+  return;
+ }
  $('#viewer img').src=shots[project].src;
  $('#viewer img').alt=projects[project].name+' — главная страница';
  const modal=$('#viewer'),src=$('.kr-glass').getBoundingClientRect();
@@ -228,12 +244,12 @@ addEventListener('keydown',e=>{
  if(e.key==='Escape')menu(false);
  if($('dialog[open]'))return;
  if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))stop();
- if(scrollY<=range+20&&['ArrowRight','ArrowLeft'].includes(e.key))updateCase(project+(e.key==='ArrowRight'?1:-1));
+ if(scrollY<=(isFilm?aboutY-H:range+20)&&['ArrowRight','ArrowLeft'].includes(e.key))updateCase(project+(e.key==='ArrowRight'?1:-1));
 });
 for(const event of ['wheel','touchstart','pointerdown'])addEventListener(event,stop,{passive:true});
 addEventListener('scroll',request,{passive:true});
 addEventListener('resize',measure);
-motion.addEventListener('change',measure);
+motion.addEventListener('change',()=>{if(isFilm&&!project)describeGarden();measure()});
 document.fonts.ready.then(measure);
 all('dialog').forEach(d=>{
  d.querySelector('.close').onclick=()=>d.close();

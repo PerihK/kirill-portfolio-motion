@@ -3,7 +3,22 @@
 // Profile rings run from the bottom rim to the recessed top of the spindle.
 const spool=$('.spool'), rollCanvas=spool.querySelector('canvas');
 let paintRoll,rollProgress=.5,rollType=0;
-const gesture={turn:0,tilt:0,spin:0};
+const gesture={turn:0,tilt:0,level:0};
+const stock=all('.scope li');
+// Positions in camera space, scale, roll and yaw. Each new service
+// comes forward while the preceding cartridges spread out behind it.
+const arrangements=[
+ [[.29,0,1,-.31,.09],[3.3,-1,.3,-1.6,2],[3.3,-1,.3,-1.6,2]],
+ [[-.94,.23,.79,.27,.12],[.89,-.27,.85,-.26,-.04],[3.3,-1,.3,-1.6,2]],
+ [[-1.38,.35,.64,.34,.15],[1.38,.35,.64,-.34,-.08],[.02,-.58,.78,-.08,.02]]
+];
+function highlightStock(i){
+ stock.forEach((item,j)=>{
+  item.classList.toggle('included',j<=i);
+  item.setAttribute('aria-hidden',j>i);
+ });
+}
+highlightStock(0);
 function createRoll(){
  const gl=rollCanvas.getContext('webgl',{alpha:true,antialias:true});
  if(!gl){
@@ -11,7 +26,7 @@ function createRoll(){
   return (t,i)=>{
    if(current===i)return;
    current=i;
-   rollCanvas.style.background='center / contain no-repeat url(assets/details/roll-'+i+'.webp)';
+   rollCanvas.style.background='center / contain no-repeat url(assets/details/roll-'+i+'.webp?v=2)';
   };
  }
  const program=gl.createProgram();
@@ -23,7 +38,8 @@ function createRoll(){
  }
  attach(gl.VERTEX_SHADER,`
   attribute vec3 pos,normal,uv;
-  uniform vec3 angle;
+  uniform vec3 angle, placement;
+  uniform float leader;
   varying vec3 v,n,t;
   mat2 rotate(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
   vec3 turn(vec3 p){
@@ -33,7 +49,9 @@ function createRoll(){
    return p;
   }
   void main(){
-   v=turn(pos)+vec3(.29,0.,0.); n=turn(normal); t=uv;
+   vec3 vertex=pos;
+   if(uv.z>2.5)vertex.x=-.68+(pos.x+.68)*leader;
+   v=turn(vertex)*placement.z+vec3(placement.xy,0.); n=turn(normal); t=uv;
    gl_Position=vec4(v.xy/vec2(2.62,2.18),-.16*v.z,1.-.068*v.z);
   }`);
  attach(gl.FRAGMENT_SHADER,`
@@ -104,8 +122,8 @@ function createRoll(){
  const texture=document.createElement('canvas');
  texture.width=2048;texture.height=1024;
  const pen=texture.getContext('2d');
- gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
- let type=-1;
+ const placement=gl.getUniformLocation(program,'placement');
+ const leader=gl.getUniformLocation(program,'leader');
  function printLabel(i){
   const ink='#11110f',paper='#f7f3e5',color=['#ff5518','#96c0ea','#fed048'][i];
   pen.fillStyle=ink;pen.fillRect(0,0,2048,1024);
@@ -116,7 +134,7 @@ function createRoll(){
   }
   print('KIRIW',698,410,652,'1000 354px Arial');
   pen.fillStyle=ink;pen.fillRect(10,460,2028,162);
-  print('WEB  /  DESIGN',743,560,365,'bold 63px monospace',paper);
+  print(['01  /  СТРАНИЦА','02  /  КАТАЛОГ','03  /  CRM'][i],735,565,402,'bold 71px Arial',paper);
   print('35MM',1180,560,136,'bold 55px monospace',paper);
   print(number(i),1010,900,296,'bold 306px Arial');
   print('PROCESS   C-41',747,743,202,'bold 39px monospace');
@@ -125,11 +143,26 @@ function createRoll(){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texture);
   gl.generateMipmap(gl.TEXTURE_2D);
  }
- return (t,i)=>{
-  if(i!==type){printLabel(i);type=i}
-  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.uniform3f(angle,.31+gesture.tilt,.09+(t-.5)*1.44+gesture.turn+gesture.spin,-.31+.46*(t-.5));
-  gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
+ const labels=stock.map((_,i)=>{
+  const label=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,label);
+  printLabel(i);
+  return label;
+ });
+ return t=>{
+  const level=gesture.level,lo=Math.floor(level),hi=Math.ceil(level);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  for(let j=0;j<=hi;j++){
+   const [x,y,size,roll,yaw]=arrangements[lo][j].map((v,k)=>mix(v,arrangements[hi][j][k],level-lo));
+   const depth=1/(1+level*.24);
+   gl.clear(gl.DEPTH_BUFFER_BIT);
+   gl.uniform3f(placement,x,y,size);
+   // Wind the leader back before another cartridge slides into place.
+   gl.uniform1f(leader,j===0?mix(1,.24,clamp(level*1.6)):.24);
+   gl.uniform3f(angle,.31+gesture.tilt*depth,yaw+((t-.5)*1.44+gesture.turn)*depth,roll+.46*(t-.5)*depth);
+   gl.bindTexture(gl.TEXTURE_2D,labels[j]);
+   gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
+  }
  };
 }
 function renderRoll(t){
@@ -140,8 +173,10 @@ function renderRoll(t){
 function setRoll(i){
  if(rollType===i)return;
  rollType=i;
- if(!paintRoll||motion.matches){request();return}
- gsap.fromTo(gesture,{spin:-Math.PI*2},{spin:0,duration:.85,ease:'power3.inOut',overwrite:'auto',onUpdate:()=>renderRoll(rollProgress)});
+ highlightStock(i);
+ gsap.killTweensOf(gesture,'level');
+ if(!paintRoll||motion.matches){gesture.level=i;request();return}
+ gsap.to(gesture,{level:i,duration:.85,ease:'power3.inOut',onUpdate:()=>renderRoll(rollProgress)});
 }
 function pointRoll(turn,tilt){
  if(!motion.matches)gsap.to(gesture,{turn,tilt,duration:.65,ease:'power3.out',overwrite:'auto',onUpdate:()=>renderRoll(rollProgress)});

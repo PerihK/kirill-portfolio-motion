@@ -16,12 +16,12 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="pricing.js"></script>
-<link rel="stylesheet" href="film.css">
-<script defer src="film.js"></script>
-<script defer src="main.js"></script>
-<link rel="stylesheet" href="chapters.css">
-<script defer src="chapters.js"></script>
-<script defer src="spool.js"></script>
+<link rel="stylesheet" href="film.css?v=2">
+<script defer src="film.js?v=2"></script>
+<script defer src="main.js?v=2"></script>
+<link rel="stylesheet" href="chapters.css?v=2">
+<script defer src="chapters.js?v=2"></script>
+<script defer src="spool.js?v=2"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +45,7 @@
    <path d="M527 0h62v224h-62Z"/>
    <path d="M598 0h66l32 144L733 0h54l37 144L856 0h65l-60 224h-68l-33-132-34 132h-68Z"/>
   </svg></h1>
-  <div class="atmos"><img src="assets/set/winter-1920.webp" alt=""></div>
+  <div class="atmos"><img src="assets/set/winter-1920.webp" alt=""><img class="thaw" src="assets/set/summer-1920.webp" alt=""></div>
   <canvas class="strip" aria-hidden="true"></canvas>
   <div class="pull" aria-hidden="true"></div>
   <div class="transport" role="group" aria-label="Плёнка проектов">
@@ -65,13 +65,20 @@
        <img src="assets/winter.jpg" alt="">
        <img src="assets/lsbus.jpg" alt="">
        <img src="assets/vip-desktop.webp" alt="">
-       <img src="assets/merc-desktop.webp" alt="">
+       <img src="assets/details/merc-spb-detail.webp" alt="">
        <div class="kr-shine"></div>
      </div>
     </div>
    </div>
   </div>
-  <button class="device-hit" aria-label="Смотреть проект Травень"></button>
+  <div class="inserts" aria-hidden="true">
+   <img class="fleet" src="assets/details/lsbus-fleet.png" alt="">
+   <img class="handset" src="assets/details/vip-mobile.webp" alt="">
+   <img class="handset" src="assets/details/merc-mobile.webp" alt="">
+  </div>
+  <button class="device-hit" aria-haspopup="dialog" aria-label="Смотреть проект Травень">
+   <span class="finder"><span>Смотреть экраны<svg><use href="#arrow"/></svg></span></span>
+  </button>
   <div class="case" inert>
     <div class="case-copy" aria-live="polite">
      <div class="kind"></div>
@@ -79,7 +86,7 @@
      <p></p>
     </div>
     <div class="seasons" role="group" aria-label="Сезон в саду">
-     <button data-name="winter" aria-pressed="true">Зима</button><button data-name="spring">Весна</button><button data-name="summer">Лето</button><button data-name="autumn">Осень</button>
+     <button data-name="winter" aria-pressed="true"><img src="assets/set/winter-1920.webp" alt="">Зима</button><button data-name="spring"><img src="assets/set/spring-1920.webp" alt="">Весна</button><button data-name="summer"><img src="assets/set/summer-1920.webp" alt="">Лето</button><button data-name="autumn"><img src="assets/set/autumn-1920.webp" alt="">Осень</button>
     </div>
     <div class="case-actions">
      <a class="pill visit" href="https://perihk.github.io/traven-cinema-2/" target="_blank" rel="noopener">Открыть сайт<svg class="ne"><use href="#arrow"/></svg></a>
@@ -120,15 +127,16 @@
   </article>
   <article>
    <button class="scene bus" aria-label="Рассмотреть каталог LSBus" aria-haspopup="dialog">
-    <img src="assets/lsbus.jpg" loading="lazy" alt="">
-    <img src="assets/details/lsbus-fleet.png" loading="lazy" alt="">
+    <span><img src="assets/details/lsbus-fleet.png" loading="lazy" alt=""></span>
+    <span><img src="assets/details/lsbus-fleet.png" loading="lazy" alt=""></span>
+    <span><img src="assets/details/lsbus-fleet.png" loading="lazy" alt=""></span>
    </button>
    <button class="caption" aria-haspopup="dialog"><small>02</small><span>LSBus</span><span>Подбор автобуса по вместимости</span><svg class="ne"><use href="#arrow"/></svg></button>
   </article>
   <article>
    <button class="scene vip" aria-label="Рассмотреть автопарк VIP-АвтоАренды" aria-haspopup="dialog">
     <img src="assets/details/vip-autoarenda-detail.webp" loading="lazy" alt="">
-    <img src="assets/details/vip-mobile.webp" loading="lazy" alt="">
+    <img src="assets/posters/vip.webp" loading="lazy" alt="">
    </button>
    <button class="caption" aria-haspopup="dialog"><small>03</small><span>VIP-АвтоАренда</span><span>Каталог автомобилей по классам</span><svg class="ne"><use href="#arrow"/></svg></button>
   </article>
@@ -155,21 +163,24 @@
  <div class="price-lead">
   <h2>Стоимость</h2>
   <div class="spool" aria-hidden="true"><canvas width="840" height="700"></canvas></div>
+  <ol class="scope" aria-label="Состав проекта">
+   <li>Страница</li><li>Каталог</li><li>Автоматизация</li>
+  </ol>
  </div>
  <div class="rates">
   <details name="plan" open>
    <summary>Лендинг<span>от 25 000 ₽</span><i></i></summary>
-   <div><p>Одна страница для продукта или услуги. Соберу структуру, покажу предложение и подключу форму заявки.</p>
+   <div><p><strong>Одна страница с формой заявки</strong>Соберу на странице предложение, примеры работ и ответы на вопросы. Посетитель сможет оставить контакты.</p>
    <button class="pill calc-open" aria-haspopup="dialog">Рассчитать лендинг<svg><use href="#arrow"/></svg></button></div>
   </details>
   <details name="plan">
    <summary>Сайт для бизнеса<span>от 60 000 ₽</span><i></i></summary>
-   <div><p>Страницы услуг, каталог с фильтрами и формы заказа. Настрою управление сайтом и покажу, как менять цены и добавлять позиции.</p>
+   <div><p><strong>Добавляем каталог и управление сайтом</strong>У каждой услуги своя страница. Клиент подбирает вариант по фильтрам и оформляет заказ. Вы сами добавляете позиции и меняете цены.</p>
    <a class="line" href="#contact">Обсудить сайт<svg class="down"><use href="#arrow"/></svg></a></div>
   </details>
   <details name="plan">
    <summary>Сайт и автоматизация<span>от 110 000 ₽</span><i></i></summary>
-   <div><p>Свяжу сайт с CRM или Telegram. Разберём путь заявки от первого сообщения до назначения исполнителя и настроим уведомления для команды.</p>
+   <div><p><strong>Подключаем обработку заявок</strong>Свяжу сайт с CRM или Telegram. Заявка с сайта попадёт к ответственному сотруднику, а команда получит уведомление.</p>
    <a class="line" href="#contact">Обсудить интеграции<svg class="down"><use href="#arrow"/></svg></a></div>
   </details>
  </div>
@@ -179,13 +190,24 @@
   <h2>Обсудим <em>проект?</em></h2>
   <a class="pill" href="https://t.me/KiriwPerih" target="_blank" rel="noopener">Написать в Telegram<svg class="ne"><use href="#arrow"/></svg></a>
  </div>
- <canvas class="credits" aria-hidden="true"></canvas>
+ <a class="slate" href="https://t.me/KiriwPerih" target="_blank" rel="noopener" aria-label="Написать Кириллу в Telegram, @KiriwPerih">
+  <span class="board" aria-hidden="true">
+   <span class="jaw"></span><span class="rail"></span>
+   <span class="hinge"><i></i><i></i><i></i></span>
+   <span class="slate-body">
+    <span class="slate-title"><svg><use href="#mark"/></svg>KIRIW</span>
+    <span class="slate-row"><span>Сцена<b>01</b></span><span>Дубль<b>01</b></span><span>Камера<b>А</b></span></span>
+    <span class="slate-contact">Telegram<b>@KiriwPerih</b><svg class="ne"><use href="#arrow"/></svg></span>
+   </span>
+  </span>
+ </a>
  <div class="end"><a href="#top" class="brand"><svg><use href="#mark"/></svg>Кирилл Перих</a><a href="#top">Наверх<svg class="up"><use href="#arrow"/></svg></a></div>
 </footer>
 </main>
 <dialog id="gallery" aria-labelledby="gallery-title">
  <div class="g-top"><h2 id="gallery-title"></h2><span></span><button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
  <div class="screens"></div>
+ <div class="proofs" role="group" aria-label="Экраны проекта"></div>
  <div class="g-copy"><strong></strong><p></p></div>
  <div class="g-bottom">
   <div class="arrows">
