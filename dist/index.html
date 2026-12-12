@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f0">
-<meta name="description" content="Сайты для бизнеса, доработка существующих сайтов, каталоги и автоматизация. Кирилл Перих — дизайн и разработка лично. Лендинги от 25 000 ₽.">
+<meta name="description" content="Сайты для бизнеса с админкой, каталоги и автоматизация. Кирилл Перих — дизайн и разработка лично. Лендинги от 25 000 ₽.">
 <link rel="canonical" href="https://kiriw.ru/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://kiriw.ru/"><meta property="og:title" content="KIRIW — Кирилл Перих · Веб-дизайн и разработка"><meta property="og:description" content="Сайты для бизнеса, модернизация и автоматизация. Работающие проекты и понятные границы сметы. От 25 000 ₽."><meta property="og:image" content="https://kiriw.ru/images/commercial/kirill.webp"><meta name="twitter:card" content="summary_large_image">
 <title>KIRIW — Кирилл Перих · Веб-дизайн и разработка</title>
@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="film.css?v=2">
 <script defer src="film.js?v=2"></script>
 <script defer src="main.js?v=2"></script>
-<link rel="stylesheet" href="chapters.css?v=2">
-<script defer src="chapters.js?v=2"></script>
-<script defer src="spool.js?v=2"></script>
+<link rel="stylesheet" href="chapters.css?v=3">
+<script defer src="chapters.js?v=3"></script>
+<script defer src="spool.js?v=3"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -149,14 +149,40 @@
   </article>
  </div>
 </section>
-<section class="about" id="about">
- <figure><img src="assets/studio.webp" alt="Кирилл Перих в студии" loading="lazy"></figure>
+<section class="about" id="about" aria-labelledby="author-name">
+ <div class="album" role="group" aria-label="Фотографии Кирилла">
+  <button class="prints" aria-label="Кирилл в студии. Снимок 1 из 3. Перелистнуть">
+   <span class="print" data-layer="0">
+    <span class="exposure"><img src="assets/studio.webp" alt="Кирилл в студии" loading="lazy" draggable="false"></span>
+    <svg class="autograph" aria-hidden="true" viewBox="0 0 243 83" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+     <path pathLength="1" d="M5 44Q46 1 50 9Q52 14 26 70M29 51Q84 7 110 4Q116 4 101 12L37 48Q94 47 131 69Q143 76 132 76Q118 77 94 69"/>
+     <path pathLength="1" d="M72 40Q83 29 81 34L75 46Q72 53 89 39L101 29L93 45Q108 21 115 30Q116 35 108 38L130 28Q116 51 142 30L148 25Q136 47 151 36L161 25Q154 51 184 18Q174 42 204 25L230 10M85 24L89 19M132 20L138 14M53 68Q134 42 211 40Q239 40 222 44L169 52"/>
+    </svg>
+    <span class="serial">01 / 03</span>
+   </span>
+   <span class="print" data-layer="1" aria-hidden="true">
+    <span class="exposure"><img src="assets/details/at-work.webp" alt="Кирилл с ноутбуком" loading="lazy" draggable="false"></span>
+    <span class="stamp">KIRIW</span><span class="serial">02 / 03</span>
+   </span>
+   <span class="print" data-layer="2" aria-hidden="true">
+    <span class="exposure"><img src="assets/details/portrait.webp" alt="Портрет Кирилла" loading="lazy" draggable="false"></span>
+    <span class="stamp">KIRIW</span><span class="serial">03 / 03</span>
+   </span>
+  </button>
+  <div class="photo-controls arrows">
+   <button aria-label="Предыдущий снимок"><svg class="left"><use href="#arrow"/></svg></button>
+   <button aria-label="Следующий снимок"><svg><use href="#arrow"/></svg></button>
+  </div>
+ </div>
  <div class="info">
   <div class="kicker">За кадром</div>
-  <h2>Кирилл <em>Перих</em></h2>
-  <p>Я дизайнер и разработчик. Веду проект от первого эскиза до запуска. Со мной вы обсуждаете и внешний вид сайта, и то, как он будет работать.</p>
-  <p>Для LSBus я связал выбор автобуса с заявкой на поездку. А для VIP-АвтоАренды настроил каталог так, чтобы владелец сам менял машины и тарифы.</p>
-  <a class="line" href="/demos/flow/" target="_blank" rel="noopener">FLOW · Демо сервиса для команд<svg class="ne"><use href="#arrow"/></svg></a>
+  <h2 id="author-name">Кирилл <em>Перих</em></h2>
+  <p>Я дизайнер и разработчик. Сам рисую интерфейс и пишу код. От первого разговора до запуска вы работаете со мной напрямую.</p>
+  <p>Сайты для бизнеса я обычно делаю с админкой. Например, владелец VIP-АвтоАренды сам меняет тарифы и добавляет машины, не дожидаясь моих правок.</p>
+  <div class="author-links">
+   <button class="line editor-open" aria-haspopup="dialog">Попробовать админку<svg><use href="#arrow"/></svg></button>
+   <a class="line" href="/demos/flow/" target="_blank" rel="noopener">Демо CRM FLOW<svg class="ne"><use href="#arrow"/></svg></a>
+  </div>
  </div>
 </section>
 <section id="price" class="prices">
@@ -164,23 +190,24 @@
   <h2>Стоимость</h2>
   <div class="spool" aria-hidden="true"><canvas width="840" height="700"></canvas></div>
   <ol class="scope" aria-label="Состав проекта">
-   <li>Страница</li><li>Каталог</li><li>Автоматизация</li>
+   <li>Страница</li><li>Админка</li><li>Автоматизация</li>
   </ol>
  </div>
  <div class="rates">
   <details name="plan" open>
-   <summary>Лендинг<span>от 25 000 ₽</span><i></i></summary>
+   <summary>Лендинг<span>от 25 000 ₽</span><i></i><small>Одна страница и форма заявки</small></summary>
    <div><p><strong>Одна страница с формой заявки</strong>Соберу на странице предложение, примеры работ и ответы на вопросы. Посетитель сможет оставить контакты.</p>
    <button class="pill calc-open" aria-haspopup="dialog">Рассчитать лендинг<svg><use href="#arrow"/></svg></button></div>
   </details>
   <details name="plan">
-   <summary>Сайт для бизнеса<span>от 60 000 ₽</span><i></i></summary>
-   <div><p><strong>Добавляем каталог и управление сайтом</strong>У каждой услуги своя страница. Клиент подбирает вариант по фильтрам и оформляет заказ. Вы сами добавляете позиции и меняете цены.</p>
-   <a class="line" href="#contact">Обсудить сайт<svg class="down"><use href="#arrow"/></svg></a></div>
+   <summary>Сайт для бизнеса<span>от 60 000 ₽</span><i></i><small>Страницы услуг и своя админка</small></summary>
+   <div><p><strong>Админка для вас и вашей команды</strong>Вы или ваш администратор сможете менять тексты, фотографии и цены без разработчика. Для большого ассортимента добавлю каталог с фильтрами.</p>
+   <div class="rate-actions"><button class="line editor-open" aria-haspopup="dialog">Попробовать админку<svg><use href="#arrow"/></svg></button>
+    <a class="line" href="#contact">Обсудить сайт<svg class="down"><use href="#arrow"/></svg></a></div></div>
   </details>
   <details name="plan">
-   <summary>Сайт и автоматизация<span>от 110 000 ₽</span><i></i></summary>
-   <div><p><strong>Подключаем обработку заявок</strong>Свяжу сайт с CRM или Telegram. Заявка с сайта попадёт к ответственному сотруднику, а команда получит уведомление.</p>
+   <summary>Сайт и автоматизация<span>от 110 000 ₽</span><i></i><small>Админка и связь с CRM или Telegram</small></summary>
+   <div><p><strong>Админка и автоматическая обработка заявок</strong>Свяжу сайт с CRM или Telegram. Заявка с сайта попадёт к ответственному сотруднику, а команда получит уведомление.</p>
    <a class="line" href="#contact">Обсудить интеграции<svg class="down"><use href="#arrow"/></svg></a></div>
   </details>
  </div>
@@ -219,6 +246,30 @@
  </div>
 </dialog>
 
+<dialog id="editor" aria-labelledby="editor-heading" aria-describedby="editor-note">
+ <button class="close" aria-label="Закрыть демо"><svg><use href="#close"/></svg></button>
+ <div class="edit-panel">
+  <h2 id="editor-heading">Демо админки</h2>
+  <p id="editor-note">Измените карточку услуги. Результат виден только вам.</p>
+  <label for="item-title">Название услуги</label>
+  <input id="item-title" maxlength="46" type="text" value="Аренда с водителем" autocomplete="off">
+  <label for="item-price">Цена за час, ₽</label>
+  <input id="item-price" maxlength="7" inputmode="numeric" value="3500" autocomplete="off">
+  <fieldset>
+   <legend>Обложка</legend>
+   <button aria-label="На набережной" aria-pressed="true"><img src="assets/posters/merc.webp" alt="" loading="lazy"></button>
+   <button aria-label="В салоне" aria-pressed="false"><img src="assets/posters/vip.webp" alt="" loading="lazy"></button>
+  </fieldset>
+  <button class="reset-demo">Вернуть исходные данные</button>
+ </div>
+ <div class="preview-panel">
+  <div class="kicker">Так увидит клиент</div>
+  <div class="sample-service">
+   <img alt="" src="assets/posters/merc.webp" loading="lazy">
+   <div aria-live="polite"><strong></strong><span></span></div>
+  </div>
+ </div>
+</dialog>
 <dialog id="calc" aria-labelledby="calc-name">
  <button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
  <h2 id="calc-name">Лендинг</h2>
