@@ -100,7 +100,11 @@ compareGarden();
 
 const plans=all('.rates details');
 plans.forEach(plan=>plan.querySelector('summary').onclick=e=>{
- if(plan.open)e.preventDefault();
+ if(plan.open){e.preventDefault();return}
+ // Keep the new heading visible when the previous description folds away.
+ requestAnimationFrame(()=>{
+  if(plan.open)plan.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
+ });
 });
 plans.forEach((plan,i)=>plan.ontoggle=()=>{
  if(plan.open){
@@ -193,13 +197,15 @@ const editor=$('#editor'),itemTitle=$('#item-title'),itemPrice=$('#item-price');
 const covers=all('#editor fieldset button'),preview=$('.sample-service');
 function previewService(){
  itemPrice.value=itemPrice.value.replace(/\D/g,'').slice(0,7);
+ syncRate();
  preview.querySelector('strong').textContent=itemTitle.value.trim()||'Название услуги';
- preview.querySelector('span').textContent=itemPrice.value?Number(itemPrice.value).toLocaleString('ru-RU')+' ₽ / час':'Цена по запросу';
+ preview.querySelector('span').textContent=Number(itemPrice.value)?Number(itemPrice.value).toLocaleString('ru-RU')+' ₽ / час':'Цена по запросу';
 }
 function pickCover(index){
  covers.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
  const image=preview.querySelector('img');
  image.src=covers[index].querySelector('img').src;
+ for(const photo of all('.proof-photo img'))photo.src=image.src;
  if(!motion.matches)image.animate([{opacity:.55},{opacity:1}],{duration:280});
 }
 covers.forEach((button,i)=>button.onclick=()=>pickCover(i));
@@ -215,6 +221,63 @@ all('.editor-open').forEach(button=>button.onclick=()=>{
  editor.showModal();
  editor.scrollTop=0;
 });
+// The inline price and the full editor share one local example.
+const rateSteps=all('.rate-stepper button');
+const publicRate=$('#public-rate'),adminRate=$('#admin-rate'),leadTotal=$('#lead-total');
+function syncRate(){
+ const value=Number(itemPrice.value);
+ const money=value.toLocaleString('ru-RU')+' ₽';
+ publicRate.textContent=value?money+'/ч':'По запросу';
+ adminRate.textContent=money;
+ leadTotal.textContent=value?(value*2).toLocaleString('ru-RU')+' ₽':'По запросу';
+ publicRate.closest('figure').classList.toggle('long-price',value>=100000);
+ leadTotal.closest('figure').classList.toggle('long-price',value>=500000);
+ for(const btn of rateSteps){
+  const next=value+Number(btn.dataset.step);
+  btn.disabled=next<0||next>9999999;
+ }
+ resetLead();
+}
+for(const btn of rateSteps)btn.onclick=()=>{
+ itemPrice.value=String(Number(itemPrice.value)+Number(btn.dataset.step));
+ previewService();
+ if(!motion.matches)publicRate.animate([{opacity:.4,translate:'0 4px'},{opacity:1,translate:'0'}],{duration:280});
+};
+
+// Demonstration only. The steps never submit a form or call a CRM.
+const leadButton=$('.run-lead'),leadSteps=all('.lead-steps li'),leadNote=$('#lead-note');
+const leadLabel=leadButton.querySelector('span');
+const leadCaptions=leadSteps.map(step=>step.querySelector('span').textContent);
+let leadTimers=[];
+function resetLead(){
+ leadTimers.forEach(clearTimeout);
+ leadTimers=[];
+ leadButton.removeAttribute('aria-disabled');
+ leadLabel.textContent='Запустить демо';
+ leadNote.textContent='';
+ leadSteps.forEach((step,i)=>{
+  step.classList.remove('done');
+  step.querySelector('span').textContent=leadCaptions[i];
+ });
+}
+leadButton.onclick=()=>{
+ if(leadButton.getAttribute('aria-disabled')==='true')return;
+ resetLead();
+ leadButton.setAttribute('aria-disabled','true');
+ leadLabel.textContent='Обработка…';
+ leadTimers=leadSteps.map((step,i)=>setTimeout(()=>{
+  step.classList.add('done');
+  step.querySelector('span').textContent=step.dataset.result;
+  if(!motion.matches)step.animate([{opacity:.45,translate:'0 4px'},{opacity:1,translate:'0'}],{duration:300});
+  if(i===leadSteps.length-1){
+   leadButton.removeAttribute('aria-disabled');
+   leadLabel.textContent='Повторить демо';
+   leadNote.textContent='Демо. '+leadSteps.map(s=>s.dataset.result).join('. ')+'.';
+  }
+ },motion.matches?0:350+i*650));
+};
+syncRate();
+
 const darkHeader=() => scrollY+headH/2>=bio.offsetTop && scrollY+headH/2<priceSection.offsetTop;
 function renderChapters(){
  header.classList.toggle('dark-section',darkHeader());
