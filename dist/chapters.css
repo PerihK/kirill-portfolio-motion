@@ -99,13 +99,16 @@ article:has(button:hover) .caption svg{transform:rotate(0)}
 .about .exposure img{position:absolute;inset:0;height:100%;aspect-ratio:auto;transform-origin:50% 0;object-position:50% 0;border-radius:0}
 .print:first-child img{transform:scale(1.82) translate(-1.7%,-1%);filter:grayscale(calc(.1 + var(--rise,0) * .9)) brightness(calc(1 + var(--rise,0) * .55)) contrast(calc(1.1 - var(--rise,0) * .7))}
 .print-screen img+img{clip-path:inset(0 0 0 50%)}
-@keyframes revealWinter{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 50%)}}
-@media(prefers-reduced-motion:no-preference){.print[data-layer="0"] .print-screen img+img{animation:revealWinter 1.15s .42s cubic-bezier(.16,.76,.35,1) both}}
-.about .exposure img.print-back{object-position:center;filter:brightness(.69) blur(.65cqw);scale:1.04}
-.print-screen{position:absolute;left:2%;width:91%;top:21%;height:58%;transform:perspective(230cqw) rotateY(-17deg) rotateZ(-8deg) rotateX(7deg);border:1.25cqw solid #131316;border-radius:2.5cqw;box-shadow:0 6cqw 8cqw #0009,0 0 0 .25cqw #d9d3be;overflow:hidden}
+@keyframes revealWinter{
+ 0%{clip-path:inset(0 0 0 100%)}
+ 55%,67%{clip-path:inset(0)}
+ 100%{clip-path:inset(0 0 0 50%)}
+}
+@media(prefers-reduced-motion:no-preference){.print[data-layer="0"] .print-screen img+img{animation:revealWinter 3.1s .45s ease-in-out both}}
+.about .exposure img.print-back{object-position:center;filter:brightness(.64) blur(1.4cqw);scale:1.28}
+/* Align the site with the sketched frame on the 600 × 600 canvas. */
+.print-screen{position:absolute;left:4.85%;top:20.33%;width:90.33%;height:57%;box-shadow:0 2cqw 6cqw #08070077;overflow:hidden}
 .print-screen img{object-fit:fill}
-.print-phone{position:absolute;width:39%;aspect-ratio:0.47;top:7%;left:29%;box-sizing:content-box;border:1.35cqw solid #101012;border-radius:6.5cqw;overflow:hidden;transform:rotate(11deg);box-shadow:0 0 0 .23cqw #dad4cb,.48cqw .04cqw 0 .4cqw #655a56,3cqw 5cqw 6cqw #09060599}
-.print-phone:after{content:'';position:absolute;inset:0;background:linear-gradient(116deg,#ffffff22,transparent 45%)}
 .autograph{width:42cqw;height:16cqw;stroke-width:3.6;transform:rotate(-4deg);margin-left:2cqw}
 .autograph path{stroke-dasharray:1;stroke-dashoffset:clamp(0,calc(var(--rise,0)*2.5),1)}
 .serial,.stamp{font:500 3.1cqw/1 ui-monospace,monospace;letter-spacing:.04em}
