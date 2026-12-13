@@ -19,14 +19,15 @@
 <link rel="stylesheet" href="film.css?v=2">
 <script defer src="film.js?v=2"></script>
 <script defer src="main.js?v=2"></script>
-<link rel="stylesheet" href="chapters.css?v=7">
-<script defer src="chapters.js?v=5"></script>
+<link rel="stylesheet" href="chapters.css?v=8">
+<script defer src="chapters.js?v=6"></script>
 <script defer src="spool.js?v=3"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M12 4l8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.7"/></symbol>
 <symbol id="mark" viewBox="0 0 48 32"><path d="M10 1h9L9 31H0zM24 1h9L23 31h-9zM38 1h9L37 31h-9z" fill="currentColor"/></symbol>
+<symbol id="pointer" viewBox="0 0 32 36"><path d="M3 2L27 19L16 20L22 30L16 33L10 22L3 29Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 </svg>
@@ -209,22 +210,24 @@
   <details name="plan">
    <summary>Сайт для бизнеса<span>от 60 000 ₽</span><i></i><small>Многостраничный сайт. Цены и фото меняете сами</small></summary>
    <div>
-    <p><strong>Многостраничный сайт с админкой</strong>У каждой услуги своя страница. Если услуг много, добавлю каталог с фильтрами. Цены, фото и описания вы меняете сами. Заявки в CRM менеджер вносит вручную.</p>
-    <section class="proof-strip edit-proof" aria-label="Пример изменения цены аренды">
-     <figure class="proof-photo">
-      <img src="assets/posters/merc.webp" alt="" loading="lazy">
-      <figcaption>На сайте<output id="public-rate" aria-live="polite">3 500 ₽/ч</output></figcaption>
-     </figure>
+    <section class="proof-strip edit-proof" aria-label="Пример изменения цены аренды фотостудии">
      <section class="proof-dial" aria-label="Изменить цену за час">
-      <small>Демо админки</small>
-      <b>Измените цену</b>
+      <small>Админка</small>
+      <b>Цена за час</b>
       <div class="rate-stepper">
        <button type="button" aria-label="Снизить цену на 500 рублей" data-step="-500"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17"/></svg></button>
        <b id="admin-rate">3 500 ₽</b>
        <button type="button" aria-label="Повысить цену на 500 рублей" data-step="500"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M10 3V17"/></svg></button>
+       <svg class="edit-pointer" aria-hidden="true" viewBox="0 0 32 36"><use href="#pointer"/></svg>
       </div>
      </section>
+     <svg class="lead-transfer" aria-hidden="true"><use href="#arrow"/></svg>
+     <figure class="proof-photo">
+      <img src="assets/details/studio-daylight.webp" alt="" loading="lazy">
+      <figcaption><small>На сайте</small><span>Фотостудия</span><output id="public-rate" aria-live="polite">3 500 ₽/ч</output></figcaption>
+     </figure>
     </section>
+    <p><strong>Многостраничный сайт с админкой</strong>У каждой услуги своя страница. Цены, фото и описания вы меняете сами. Для большого каталога добавлю фильтры. Заявки в CRM менеджер вносит вручную.</p>
     <div class="rate-actions"><button class="line editor-open" aria-haspopup="dialog">Открыть админку<svg><use href="#arrow"/></svg></button>
      <a class="line" href="#contact">Обсудить сайт<svg class="down"><use href="#arrow"/></svg></a></div>
    </div>
@@ -234,17 +237,17 @@
    <div>
     <section class="proof-strip lead-proof" aria-label="Пример автоматической обработки заявки">
      <figure class="proof-photo">
-      <img src="assets/posters/merc.webp" alt="" loading="lazy">
+      <img src="assets/details/studio-daylight.webp" alt="" loading="lazy">
       <figcaption>
        <small>Клиент на сайте</small>
-       <span>Аренда на 2 ч</span>
+       <span>Студия на 2 ч</span>
        <b id="lead-total">7 000 ₽</b>
        <span class="lead-send">
         <span aria-hidden="true">Оставить заявку</span>
         <span><svg aria-hidden="true"><use href="#check"/></svg>Отправлено</span>
        </span>
       </figcaption>
-      <svg class="lead-pointer" aria-hidden="true" viewBox="0 0 32 36"><path d="M3 2L27 19L16 20L22 30L16 33L10 22L3 29Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg class="lead-pointer" aria-hidden="true" viewBox="0 0 32 36"><use href="#pointer"/></svg>
      </figure>
      <svg class="lead-transfer" aria-hidden="true"><use href="#arrow"/></svg>
      <ol class="lead-steps">
@@ -309,20 +312,20 @@
   <h2 id="editor-heading">Демо админки</h2>
   <p id="editor-note">Измените карточку услуги. Результат виден только вам.</p>
   <label for="item-title">Название услуги</label>
-  <input id="item-title" maxlength="46" type="text" value="Аренда с водителем" autocomplete="off">
+  <input id="item-title" maxlength="46" type="text" value="Аренда фотостудии" autocomplete="off">
   <label for="item-price">Цена за час, ₽</label>
   <input id="item-price" maxlength="7" inputmode="numeric" value="3500" autocomplete="off">
   <fieldset>
    <legend>Обложка</legend>
-   <button aria-label="На набережной" aria-pressed="true"><img src="assets/posters/merc.webp" alt="" loading="lazy"></button>
-   <button aria-label="В салоне" aria-pressed="false"><img src="assets/posters/vip.webp" alt="" loading="lazy"></button>
+   <button aria-label="Светлая студия" aria-pressed="true"><img src="assets/details/studio-daylight.webp" alt="" loading="lazy"></button>
+   <button aria-label="Синий фон" aria-pressed="false"><img src="assets/details/studio-cobalt.webp" alt="" loading="lazy"></button>
   </fieldset>
   <button class="reset-demo">Вернуть исходные данные</button>
  </div>
  <div class="preview-panel">
   <div class="kicker">Так увидит клиент</div>
   <div class="sample-service">
-   <img alt="" src="assets/posters/merc.webp" loading="lazy">
+   <img alt="" src="assets/details/studio-daylight.webp" loading="lazy">
    <div aria-live="polite"><strong></strong><span></span></div>
   </div>
  </div>

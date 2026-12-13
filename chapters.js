@@ -217,32 +217,79 @@ $('.reset-demo').onclick=()=>{
  previewService();
 };
 all('.editor-open').forEach(button=>button.onclick=()=>{
+ stopRateDemo();
  previewService();
  editor.showModal();
  editor.scrollTop=0;
 });
-// The inline price and the full editor share one local example.
-const rateSteps=all('.rate-stepper button');
+// The intro animates towards the saved rate. Reopening never accumulates changes.
+const editProof=$('.edit-proof'),editPlan=editProof.closest('details');
+const rateSteps=all('.rate-stepper button'),ratePointer=$('.edit-pointer');
 const publicRate=$('#public-rate'),adminRate=$('#admin-rate'),leadTotal=$('#lead-total');
-function syncRate(){
- const value=Number(itemPrice.value);
- const money=value.toLocaleString('ru-RU')+' ₽';
- publicRate.textContent=value?money+'/ч':'По запросу';
- adminRate.textContent=money;
- leadTotal.textContent=value?(value*2).toLocaleString('ru-RU')+' ₽':'По запросу';
- publicRate.closest('figure').classList.toggle('long-price',value>=100000);
- leadTotal.closest('figure').classList.toggle('long-price',value>=500000);
+let rateTimeline,shownRate;
+function showAdminRate(value){
+ shownRate=value;
+ adminRate.classList.toggle('long-price',value>=100000);
+ adminRate.textContent=value.toLocaleString('ru-RU')+' ₽';
  for(const btn of rateSteps){
   const next=value+Number(btn.dataset.step);
   btn.disabled=next<0||next>9999999;
  }
+}
+function showSiteRate(value){
+ publicRate.textContent=value?value.toLocaleString('ru-RU')+' ₽/ч':'По запросу';
+ publicRate.closest('figure').classList.toggle('long-price',value>=100000);
+}
+function syncRate(){
+ const value=Number(itemPrice.value);
+ showAdminRate(value);
+ showSiteRate(value);
+ leadTotal.textContent=value?(value*2).toLocaleString('ru-RU')+' ₽':'По запросу';
+ leadTotal.closest('figure').classList.toggle('long-price',value>=500000);
  $('#deal-value').textContent=leadTotal.textContent;
 }
-for(const btn of rateSteps)btn.onclick=()=>{
- itemPrice.value=String(Number(itemPrice.value)+Number(btn.dataset.step));
- previewService();
- if(!motion.matches)publicRate.animate([{opacity:.4,translate:'0 4px'},{opacity:1,translate:'0'}],{duration:280});
-};
+function stopRateDemo(){
+ rateTimeline?.revert();
+ rateTimeline=null;
+}
+function playRateDemo(){
+ stopRateDemo();
+ syncRate();
+ if(!editPlan.open||motion.matches||editor.open)return;
+ const target=Number(itemPrice.value);
+ const button=rateSteps[target>=500?1:0];
+ const start=target-Number(button.dataset.step);
+ showAdminRate(start);
+ showSiteRate(start);
+ const left=button.offsetLeft+button.offsetWidth*.55;
+ const timeline=rateTimeline=gsap.timeline({defaults:{ease:'power2.out'}});
+ timeline.fromTo(ratePointer,{left,xPercent:target>=500?-235:150,yPercent:140,opacity:0},
+   {xPercent:0,yPercent:0,opacity:1,duration:.65,ease:'power2.inOut'},.32)
+  .to(button,{scale:.84,color:'#fff',backgroundColor:'#131311',duration:.15,yoyo:true,repeat:1},.99)
+  .call(()=>showAdminRate(target),[],1.14)
+  .fromTo(adminRate,{y:6,opacity:.35},{y:0,opacity:1,duration:.31,immediateRender:false},1.14)
+  .to(ratePointer,{opacity:0,yPercent:45,duration:.22},1.27)
+  .set(ratePointer,{display:'none'},1.5)
+  .fromTo('.edit-proof .lead-transfer',{opacity:0,xPercent:-86,scale:.7},
+    {opacity:1,xPercent:0,scale:1,duration:.48,ease:'back.out(1.6)'},1.24)
+  .to(publicRate,{y:-6,opacity:0,duration:.16},1.54)
+  .call(()=>showSiteRate(target),[],1.70)
+  .fromTo(publicRate,{y:8,opacity:0,scale:1.13},{y:0,opacity:1,scale:1,duration:.54,immediateRender:false},1.7)
+  .fromTo('.edit-proof .lead-transfer',{opacity:1},{opacity:0,duration:.35,immediateRender:false},2.3);
+}
+editPlan.addEventListener('toggle',playRateDemo);
+motion.addEventListener('change',playRateDemo);
+for(const btn of rateSteps){
+ btn.onpointerdown=()=>rateTimeline?.pause();
+ btn.onpointercancel=btn.onpointerleave=()=>rateTimeline?.resume();
+ btn.onclick=()=>{
+  const next=shownRate+Number(btn.dataset.step);
+  stopRateDemo();
+  itemPrice.value=String(next);
+  previewService();
+  if(!motion.matches)publicRate.animate([{opacity:.4,translate:'0 4px'},{opacity:1,translate:'0'}],{duration:280});
+ };
+}
 
 // One local example, no form submission or CRM requests.
 const leadDemo=$('.lead-proof'),leadPlan=leadDemo.closest('details');
@@ -260,7 +307,7 @@ function playLead(){
   .fromTo(pointer,{xPercent:170,yPercent:125,opacity:1},{xPercent:0,yPercent:0,duration:.62,ease:'power2.inOut'},.28)
   .to(send,{scale:.92,repeat:1,yoyo:true,duration:.13},.94)
   .to(pointer,{opacity:0,yPercent:35,duration:.22},1.16)
-  .fromTo('.lead-transfer',{opacity:0,xPercent:-210,yPercent:115,rotate:-38,scale:.6},
+  .fromTo('.lead-proof .lead-transfer',{opacity:0,xPercent:-210,yPercent:115,rotate:-38,scale:.6},
     {opacity:1,xPercent:0,yPercent:0,rotate:0,scale:1,duration:.58,ease:'back.out(1.35)'},1.24);
  leadRows.forEach((row,i)=>{
   const at=1.77+i*.82;
