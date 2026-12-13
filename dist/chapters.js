@@ -236,7 +236,7 @@ function syncRate(){
   const next=value+Number(btn.dataset.step);
   btn.disabled=next<0||next>9999999;
  }
- resetLead();
+ $('#deal-value').textContent=leadTotal.textContent;
 }
 for(const btn of rateSteps)btn.onclick=()=>{
  itemPrice.value=String(Number(itemPrice.value)+Number(btn.dataset.step));
@@ -244,38 +244,34 @@ for(const btn of rateSteps)btn.onclick=()=>{
  if(!motion.matches)publicRate.animate([{opacity:.4,translate:'0 4px'},{opacity:1,translate:'0'}],{duration:280});
 };
 
-// Demonstration only. The steps never submit a form or call a CRM.
-const leadButton=$('.run-lead'),leadSteps=all('.lead-steps li'),leadNote=$('#lead-note');
-const leadLabel=leadButton.querySelector('span');
-const leadCaptions=leadSteps.map(step=>step.querySelector('span').textContent);
-let leadTimers=[];
-function resetLead(){
- leadTimers.forEach(clearTimeout);
- leadTimers=[];
- leadButton.removeAttribute('aria-disabled');
- leadLabel.textContent='Запустить демо';
- leadNote.textContent='';
- leadSteps.forEach((step,i)=>{
-  step.classList.remove('done');
-  step.querySelector('span').textContent=leadCaptions[i];
+// One local example, no form submission or CRM requests.
+const leadDemo=$('.lead-proof'),leadPlan=leadDemo.closest('details');
+const replayLead=$('.run-lead'),leadRows=all('.lead-steps li');
+let leadTimeline;
+function playLead(){
+ leadTimeline?.revert();
+ leadTimeline=null;
+ if(!leadPlan.open||motion.matches)return;
+ const timeline=leadTimeline=gsap.timeline({defaults:{ease:'power2.out'}});
+ const send=$('.lead-send'),pointer=$('.lead-pointer');
+ timeline.fromTo('.lead-proof img',{scale:1.12},{scale:1,duration:3.9},0)
+  .fromTo('.lead-send span:first-child',{opacity:1},{opacity:0,duration:.12},1.08)
+  .from('.lead-send span:last-child',{opacity:0,y:5,duration:.22},1.2)
+  .fromTo(pointer,{xPercent:170,yPercent:125,opacity:1},{xPercent:0,yPercent:0,duration:.62,ease:'power2.inOut'},.28)
+  .to(send,{scale:.92,repeat:1,yoyo:true,duration:.13},.94)
+  .to(pointer,{opacity:0,yPercent:35,duration:.22},1.16)
+  .fromTo('.lead-transfer',{opacity:0,xPercent:-210,yPercent:115,rotate:-38,scale:.6},
+    {opacity:1,xPercent:0,yPercent:0,rotate:0,scale:1,duration:.58,ease:'back.out(1.35)'},1.24);
+ leadRows.forEach((row,i)=>{
+  const at=1.77+i*.82;
+  timeline.from(row,{opacity:.24,xPercent:-5,duration:.4},at)
+   .from(row.querySelector('svg'),{scale:.68,duration:.5,ease:'back.out(2.5)'},at)
+   .from(row.querySelector('b'),{opacity:0,y:9,duration:.43},at+.09);
  });
 }
-leadButton.onclick=()=>{
- if(leadButton.getAttribute('aria-disabled')==='true')return;
- resetLead();
- leadButton.setAttribute('aria-disabled','true');
- leadLabel.textContent='Обработка…';
- leadTimers=leadSteps.map((step,i)=>setTimeout(()=>{
-  step.classList.add('done');
-  step.querySelector('span').textContent=step.dataset.result;
-  if(!motion.matches)step.animate([{opacity:.45,translate:'0 4px'},{opacity:1,translate:'0'}],{duration:300});
-  if(i===leadSteps.length-1){
-   leadButton.removeAttribute('aria-disabled');
-   leadLabel.textContent='Повторить демо';
-   leadNote.textContent='Демо. '+leadSteps.map(s=>s.dataset.result).join('. ')+'.';
-  }
- },motion.matches?0:350+i*650));
-};
+leadPlan.addEventListener('toggle',playLead);
+replayLead.onclick=playLead;
+motion.addEventListener('change',playLead);
 syncRate();
 
 const darkHeader=() => scrollY+headH/2>=bio.offsetTop && scrollY+headH/2<priceSection.offsetTop;
