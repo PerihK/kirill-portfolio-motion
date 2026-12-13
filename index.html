@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="film.css?v=2">
 <script defer src="film.js?v=2"></script>
 <script defer src="main.js?v=2"></script>
-<link rel="stylesheet" href="chapters.css?v=6">
-<script defer src="chapters.js?v=4"></script>
+<link rel="stylesheet" href="chapters.css?v=7">
+<script defer src="chapters.js?v=5"></script>
 <script defer src="spool.js?v=3"></script>
 </head>
 <body>
@@ -232,20 +232,38 @@
   <details name="plan">
    <summary>Сайт и автоматизация<span>от 110 000 ₽</span><i></i><small>Сайт с админкой + передача заявок в CRM</small></summary>
    <div>
-    <p><strong>Заявки сразу попадают к менеджеру</strong>К сайту за 60 000 ₽ добавлю один сценарий в вашей CRM или Telegram. Например, при заказе авто система сама создаст сделку, назначит менеджера и поставит ему задачу перезвонить.</p>
-    <section class="proof-strip lead-proof" aria-label="Демо обработки заявки на два часа аренды по цене из админки">
+    <section class="proof-strip lead-proof" aria-label="Пример автоматической обработки заявки">
      <figure class="proof-photo">
       <img src="assets/posters/merc.webp" alt="" loading="lazy">
-      <figcaption>Аренда на 2 ч<b id="lead-total">7 000 ₽</b></figcaption>
+      <figcaption>
+       <small>Клиент на сайте</small>
+       <span>Аренда на 2 ч</span>
+       <b id="lead-total">7 000 ₽</b>
+       <span class="lead-send">
+        <span aria-hidden="true">Оставить заявку</span>
+        <span><svg aria-hidden="true"><use href="#check"/></svg>Отправлено</span>
+       </span>
+      </figcaption>
+      <svg class="lead-pointer" aria-hidden="true" viewBox="0 0 32 36"><path d="M3 2L27 19L16 20L22 30L16 33L10 22L3 29Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg>
      </figure>
+     <svg class="lead-transfer" aria-hidden="true"><use href="#arrow"/></svg>
      <ol class="lead-steps">
-      <li data-result="Сделка № 014"><svg aria-hidden="true"><use href="#check"/></svg><span>Создать сделку</span></li>
-      <li data-result="Менеджер Анна"><svg aria-hidden="true"><use href="#check"/></svg><span>Выбрать менеджера</span></li>
-      <li data-result="Звонок в 15:30"><svg aria-hidden="true"><use href="#check"/></svg><span>Назначить звонок</span></li>
+      <li>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+       <small>Сделка в CRM</small><b id="deal-value">7 000 ₽</b>
+      </li>
+      <li>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/></svg>
+       <small>Менеджер</small><b>Анна</b>
+      </li>
+      <li>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4Q2 3 3 8Q6 19 17 21Q21 22 21 20V17L16 14L13 16Q9 14 8 11L10 8L7 3Z"/></svg>
+       <small>Задача на 15:30</small><b>Позвонить клиенту</b>
+      </li>
      </ol>
     </section>
-    <output id="lead-note" aria-live="polite"></output>
-    <div class="rate-actions"><button class="line run-lead"><span>Запустить демо</span><svg><use href="#arrow"/></svg></button>
+    <p>Сайт с админкой и один сценарий в CRM или Telegram. Данные заявки переносятся автоматически.</p>
+    <div class="rate-actions"><button class="line run-lead"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Повторить демо</button>
      <a class="line" href="#contact">Обсудить проект<svg class="down"><use href="#arrow"/></svg></a></div>
    </div>
   </details>
