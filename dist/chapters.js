@@ -137,7 +137,7 @@ function clap(){
  ],{duration:580,easing:'ease-in-out'});
 }
 slate.onpointerenter=clap;
-const contactLine=$('.slate-contact'),takeNumber=$('.take'),copyStatus=$('.copy-status');
+const contactLine=$('.slate-contact'),takeNumber=$('.take');
 let selectedMessenger=$('.messenger.selected');
 function selectMessenger(link){
  if(selectedMessenger===link)return;
@@ -150,17 +150,8 @@ function selectMessenger(link){
  contactLine.querySelector('span').textContent=name;
  contactLine.querySelector('b').textContent=contact;
  contactLine.classList.toggle('phone',contact.startsWith('+'));
- contactLine.querySelector('svg').replaceWith(link.querySelector('svg').cloneNode(true));
- copyStatus.textContent='';
- if(link.href){
-  slate.href=link.href;
-  slate.removeAttribute('role');
-  slate.setAttribute('aria-label','Написать Кириллу в '+name+', '+contact);
- }else{
-  slate.removeAttribute('href');
-  slate.setAttribute('role','button');
-  slate.setAttribute('aria-label',link.getAttribute('aria-label'));
- }
+ slate.href=link.href;
+ slate.setAttribute('aria-label','Написать Кириллу в '+name+', '+contact);
  clap();
  if(!motion.matches){
   for(const field of [takeNumber,contactLine]){
@@ -175,28 +166,8 @@ all('.messenger').forEach(link=>{
   else selectMessenger(link);
  };
  link.onfocus=()=>selectMessenger(link);
- link.onclick=()=>{
-  selectMessenger(link);
-  if(!link.href)copyMaxNumber(link);
- };
+ link.onclick=()=>selectMessenger(link);
 });
-async function copyMaxNumber(link){
- const number=link.dataset.contact;
- try{
-  await navigator.clipboard.writeText(number.replace(/[ -]/g,''));
-  if(link===selectedMessenger)copyStatus.textContent='Номер MAX скопирован · '+number;
- }catch{
-  if(link===selectedMessenger)copyStatus.textContent='Номер для поиска в MAX · '+number;
- }
-}
-slate.tabIndex=0;
-slate.onclick=()=>{if(!slate.href)copyMaxNumber(selectedMessenger)};
-slate.onkeydown=e=>{
- if(!slate.href&&(e.key==='Enter'||e.key===' ')){
-  e.preventDefault();
-  slate.click();
- }
-};
 const bio=$('#about'),album=$('.prints'),prints=all('.print'),priceSection=$('#price');
 let currentPrint=0,grab=null;
 function shuffle(direction,dx=0){
