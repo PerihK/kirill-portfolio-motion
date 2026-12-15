@@ -177,14 +177,12 @@ header.open .pill{background:var(--ink);color:var(--paper)}
 /* Closing shot */
 footer{background:var(--ink);overflow:hidden;padding-bottom:2vw;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:3vw}
 footer h2{font-size:7.5vw}
-.invitation .pill{font-size:clamp(15px,1.32vw,26px);flex:none}
 .end{margin:0;padding-top:1.5vw;font-size:clamp(15px,1.2vw,24px)}
 @media(max-width:950px){
  .prices{grid-template-columns:35% 62%}
  .prices h2{font-size:5.9vw}
  .spool{width:110%;margin:4vw 0 0 -8%}
  .invitation h2{font-size:6.7vw}
- .invitation .pill{font-size:14px}
 }
 @media(max-width:720px){
  #details,.prices,footer{padding-block:calc(var(--head) + 7vw) 15vw}
@@ -270,6 +268,25 @@ footer{background:radial-gradient(ellipse at 75% 52%,#48463e 0%,#282823 29%,var(
 .invitation{flex-direction:column;gap:3.7vw;align-items:flex-start}
 .invitation h2{font-size:min(10.3vw,19svh);line-height:.96}
 .invitation h2 em{display:block}
+.messengers{display:flex;position:relative;align-items:center;gap:.22em;font-size:clamp(14px,1.42vw,28px);font-weight:550;letter-spacing:-.04em}
+.messenger{display:flex;align-items:center;justify-content:center;position:relative;gap:.7em;padding:.9em 1.15em;min-height:44px;border-radius:4em;white-space:nowrap}
+.messenger sup{font-size:.58em;margin-left:.28em;letter-spacing:-.015em;vertical-align:top;line-height:1.75}
+.messenger svg{width:1.1em;height:1.1em}
+.messenger.selected{color:var(--ink);background:var(--paper)}
+@media(prefers-reduced-motion:no-preference){
+ .messenger{transition:background-color .19s,color .19s}
+ .messenger svg.ne{transition:translate .24s}
+ .messenger.selected svg.ne{translate:2px -2px}
+}
+.copy-status{position:absolute;top:calc(100% + .48em);left:0;width:100%;font-size:max(13px,.8em);letter-spacing:-.02em;user-select:text;-webkit-user-select:text}
+@media(min-width:721px) and (max-width:980px) and (min-aspect-ratio:4/5),(max-width:560px){
+ .messengers{width:100%;gap:0;justify-content:space-between}
+ .messenger{padding-inline:.65em;gap:.32em}
+}
+@media(max-width:360px){
+ .messenger{padding-inline:.54em}
+ .messenger sup{display:none}
+}
 .end{grid-column:1/-1}
 .slate{width:min(40vw,70svh);aspect-ratio:1.26;justify-self:center;display:block;position:relative;container-type:inline-size;perspective:160cqw;color:#f6f5ee}
 .board{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(155cqw) translateY(calc(24% * var(--open,0))) rotateX(calc(var(--pitch,0deg) + 6deg)) rotateY(calc(var(--yaw,0deg) - 12deg)) rotateZ(calc(-8deg + var(--open,0) * 11deg));font:600 2.45cqw/1 Inter,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
@@ -290,13 +307,25 @@ footer{background:radial-gradient(ellipse at 75% 52%,#48463e 0%,#282823 29%,var(
 .board b{align-self:center;font:italic 10cqw/.96 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
 .slate-contact{align-items:center;justify-content:space-between;text-transform:uppercase}
 .slate-contact b{text-transform:none}
+.slate-contact.phone b{font-size:7.55cqw;white-space:nowrap;letter-spacing:-.04em}
 .slate-contact svg{width:8cqw;height:8cqw}
 @media(max-width:720px),(max-aspect-ratio:4/5){
- footer{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding-top:calc(var(--head) + 6vw);gap:min(13vw,7.5svh);background:radial-gradient(ellipse at 55% 65%,#45443c,var(--ink) 53%)}
+ footer{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding-top:calc(var(--head) + 6vw);gap:min(10vw,5svh);background:radial-gradient(ellipse at 55% 65%,#45443c,var(--ink) 53%)}
  .invitation{gap:min(6vw,4svh)}
+ .messengers{font-size:clamp(14px,3.8vw,20px)}
  .invitation h2{font-size:min(16vw,10svh)}
- .slate{width:min(72vw,42svh);margin:3svh 0}
+ .slate{width:min(72vw,42svh);margin:2svh 0}
  .end{padding-bottom:1vw}
+}
+@media(max-height:650px) and (max-width:720px){
+ footer{gap:4svh}
+ .slate{width:min(70vw,36svh);margin:3svh 0 1svh}
+}
+@media(max-height:510px) and (min-width:721px){
+ footer{gap:1.75vw;padding-block:calc(var(--head) + 3vw) 1vw}
+ .invitation{gap:2.5vw;padding-bottom:18px}
+ .slate{width:min(40vw,60svh)}
+ .end{padding-top:.75vw}
 }
 @media(prefers-reduced-motion:reduce){.board{--open:0!important}}
 
